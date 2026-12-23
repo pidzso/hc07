@@ -1,0 +1,125 @@
+n 9 mod4 1 triple 1 1 1
+n 10 mod4 2 triple 1 1 2
+n 11 mod4 3 triple 1 2 3
+n 14 mod4 2 triple 2 3 10
+n 15 mod4 3 triple 1 2 6
+n 18 mod4 2 triple 2 3 15
+n 26 mod4 2 triple 1 6 14
+n 30 mod4 2 triple 10 77 165
+n 34 mod4 2 triple 1 6 21
+n 35 mod4 3 triple 3 10 65
+n 38 mod4 2 triple 90 391 2210
+n 54 mod4 2 triple 55 595 2002
+n 55 mod4 3 triple 1 14 35
+n 59 mod4 3 triple 2 15 85
+n 63 mod4 3 triple 5 119 170
+n 74 mod4 2 triple 5 22 270
+n 105 mod4 1 triple 1 21 77
+n 126 mod4 2 triple 3 114 247
+n 131 mod4 3 triple 1 35 90
+n 179 mod4 3 triple 3 65 442
+n 190 mod4 2 triple 2 21 322
+n 210 mod4 2 triple 26 2482 2847
+n 234 mod4 2 triple 11 51 2046
+n 294 mod4 2 triple 5 570 874
+n 297 mod4 1 triple 5 513 945
+n 298 mod4 2 triple 2 85 493
+n 319 mod4 3 triple 2 150 475
+n 323 mod4 3 triple 2 75 550
+n 326 mod4 2 triple 2 55 570
+n 330 mod4 2 triple 1 90 234
+n 370 mod4 2 triple 1 77 286
+n 606 mod4 2 triple 7 1566 2639
+n 670 mod4 2 triple 2 210 1113
+n 851 mod4 3 triple 1 234 611
+n 1246 mod4 2 triple 3 1159 2562
+n 1359 mod4 3 triple 1 286 1066
+n 1691 mod4 3 triple 2 493 2871
+n 2215 mod4 3 triple 1 611 1598
+M 2 triple 1 2 3
+M 3 triple 2 3 5
+M 4 triple 1 1 2
+M 5 triple 3 5 6
+M 9 triple 6 9 10
+M 10 triple 3 4 5
+M 11 triple 66 95 105
+M 12 triple 2 2 3
+M 14 triple 10 14 15
+M 16 triple 4 5 6
+M 18 triple 15 18 22
+M 20 triple 15 20 21
+M 22 triple 10 11 14
+M 24 triple 3 3 4
+M 26 triple 95 117 130
+M 27 triple 21 27 28
+M 30 triple 26 30 35
+M 32 triple 6 7 8
+M 35 triple 28 35 36
+M 38 triple 455 570 574
+M 40 triple 4 4 5
+M 42 triple 7 8 9
+M 44 triple 36 44 45
+M 45 triple 40 45 51
+M 46 triple 55 66 69
+M 48 triple 260 315 322
+M 49 triple 39 42 49
+M 52 triple 12 13 15
+M 54 triple 45 54 55
+M 58 triple 473 495 580
+M 59 triple 177 210 215
+M 60 triple 5 5 6
+M 63 triple 57 63 70
+M 65 triple 55 65 66
+M 66 triple 9 10 11
+M 77 triple 66 77 78
+M 80 triple 10 11 12
+M 84 triple 6 6 7
+M 90 triple 78 90 91
+M 92 triple 1932 2233 2244
+M 94 triple 44 47 52
+M 104 triple 91 104 105
+M 108 triple 100 108 117
+M 110 triple 30 33 35
+M 112 triple 7 7 8
+M 119 triple 105 119 120
+M 129 triple 86 90 99
+M 130 triple 13 14 15
+M 135 triple 120 135 136
+M 136 triple 297 308 340
+M 140 triple 1495 1596 1716
+M 144 triple 8 8 9
+M 148 triple 35 37 40
+M 151 triple 755 820 861
+M 152 triple 57 60 65
+M 154 triple 385 390 434
+M 155 triple 1260 1364 1435
+M 165 triple 155 165 176
+M 170 triple 15 16 17
+M 175 triple 49 50 55
+M 176 triple 165 168 185
+M 180 triple 9 9 10
+M 186 triple 555 564 620
+M 189 triple 171 189 190
+M 192 triple 16 17 18
+M 198 triple 187 198 210
+M 209 triple 190 209 210
+M 210 triple 2387 2574 2665
+M 214 triple 102 107 114
+M 220 triple 10 10 11
+M 222 triple 171 185 190
+M 230 triple 210 230 231
+M 234 triple 222 234 247
+M 240 triple 18 19 20
+M 242 triple 363 374 402
+M 247 triple 38 39 42
+M 252 triple 231 252 253
+M 256 triple 407 440 448
+M 262 triple 786 854 861
+M 264 triple 11 11 12
+M 266 triple 19 20 21
+M 273 triple 260 273 287
+M 275 triple 70 75 77
+M 288 triple 270 280 297
+M 290 triple 319 345 348
+M 292 triple 70 73 77
+M 299 triple 276 299 300

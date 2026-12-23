@@ -1,0 +1,598 @@
+\documentclass[11pt]{article}
+\usepackage[hmargin=1in,vmargin=0.9in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{tikz}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{question}[theorem]{Question}
+\theoremstyle{plain}
+\newtheorem{mainthm}{Theorem}
+\renewcommand{\themainthm}{\Alph{mainthm}}
+
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\leg}[2]{\left(\frac{#1}{#2}\right)}
+\newcommand{\sq}{(\Q_p^{*})^{2}}
+
+\title{Integer triangles with integer $R/r$: the congruence $R/r\equiv 2 \pmod 8$ and the exact local conditions}
+\author{Bal\'azs Pej\'o\\[2pt] {\small CrySyS Lab, Budapest University of Technology and Economics, Budapest, Hungary}\\ {\small\texttt{pejo@crysys.hu}}}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+MacLeod observed in 2005 that every known triangle with integer sides whose circumradius $R$ and inradius $r$ have an integer ratio $N=R/r$ satisfies $N\equiv 2\pmod 8$, and asked whether this always holds and why. We prove that it does. Moreover, for $N\ge 3$ the $2$-adic valuation of $N-2$ is odd, and $4N+1$ has a divisor $D\equiv 3\pmod 8$. Equivalently, if $n=(x+y+z)(1/x+1/y+1/z)$ with positive integers $x,y,z$ and $n\equiv 1\pmod 4$, $n\ge 13$, then $v_2(n-9)$ is odd; with Tho's theorem for $4\mid n$ this leaves $34$ classes modulo $64$, each containing a represented $n$. We determine exactly when the descent quartic of a class has points over every completion of $\Q$, show that this holds for $N=24m^2+2$ and every $m\ge1$, while the associated elliptic surface has no section of infinite order over this family, and give triangles for $46$ values of $N$ between $1000$ and $8000$. For $N=98$, $162$ and $426$ every local condition holds but $E_N$ has rank $0$, so no triangle exists, and the $16$ values of $N\le 1000$ found by MacLeod are the only ones. The congruences are proved by hand; the counts and searches are computer-assisted.
+\end{abstract}
+
+\noindent\textbf{Keywords:} integer triangles, circumradius, inradius, elliptic curves, descent via $2$-isogeny, local solubility, Knight's problem, elliptic surfaces.
+
+\noindent\textbf{MSC 2020:} 11D25 (primary); 11G05, 51M04, 11D88, 14J27 (secondary).
+
+\section{Introduction}\label{sec:intro}
+
+For a triangle with circumradius $R$ and inradius $r$, Euler's inequality says $R\ge 2r$, with equality exactly for the equilateral triangle. MacLeod \cite{Mac05} asked which integers $N$ occur as the ratio $R/r$ of a triangle whose sides are integers. He reduced the question to the elliptic curve
+\begin{equation}\label{eq:EN}
+E_N:\ v^2=u^3+2(2N^2-2N-1)u^2+(4N+1)u ,
+\end{equation}
+showed that a triangle corresponds to a rational point of $E_N$ with $u<0$, that is, a point on the bounded real component, and found triangles for $16$ values of $N\le 999$, from $N=2$ to $N=866$ \cite[Table~1]{Mac05}. All of them satisfy $N\equiv 2\pmod 8$, and MacLeod asked: ``Is this always true? If so, WHY?'' \cite[p.~7]{Mac05}. The same table, with four values of $N$ below $1000$ left undecided by his searches, appears in his survey \cite[Section~4.5, Tables~4.5 and~4.6]{Mac16}.
+
+Put $x=b+c-a$, $y=c+a-b$, $z=a+b-c$ for a triangle with sides $a,b,c$. Then $R/r=N$ is the equation $(x+y+z)(1/x+1/y+1/z)=4N+1$ (Lemma~\ref{lem:Rr}). So the question is the case of positive solutions and $n=4N+1$ of Melvyn Knight's problem, which asks which integers $n$ have the form $(x+y+z)(1/x+1/y+1/z)$ and was studied by Bremner, Guy and Nowakowski \cite{BGN93}; the link with MacLeod's triangles is also recorded in \cite[Section~1.4]{Gang26}.
+
+\subsection{Results}
+
+Throughout, $N\ge 1$ is an integer, $n=4N+1$, $A'=2N^2-2N-1$, and $K=A'^2-n$; one checks $K=4N^3(N-2)$. For a nonzero squarefree divisor $d$ of $n$ the \emph{descent quartic} of the class $d$ is
+\begin{equation}\label{eq:Fd}
+W^2=F_d(s,t),\qquad F_d(s,t)=d\,s^4+2A'\,s^2t^2+\frac nd\,t^4 .
+\end{equation}
+Every rational point of $E_N$ with $u\neq 0$ has $u=d\,s^2/t^2$ for such a $d$ and gives a rational point of \eqref{eq:Fd} (Lemma~\ref{lem:descent}); a triangle gives a point with $u<0$, so $d<0$. We write $d=-\delta$ with $\delta>0$, $\varepsilon=n/\delta$, and $G_\delta=F_{-\delta}=-\delta s^4+2A's^2t^2-\varepsilon t^4$. The quartic is \emph{locally soluble} at a prime $p$ if it has a point $(s,t,W)$ over $\Q_p$ with $(s,t)\ne(0,0)$, and \emph{everywhere locally soluble} if it is locally soluble at every prime and has a real point.
+
+\begin{mainthm}\label{thm:A}
+Let a nondegenerate triangle with positive integer sides $a,b,c$ have $R/r=N$, an integer, and put $x=b+c-a$, $y=c+a-b$, $z=a+b-c$. Then $N\equiv 2\pmod 8$. Moreover, the squarefree part $d$ of $-(xy+yz+zx)$, which does not change when $(x,y,z)$ is scaled, divides $4N+1$ and satisfies $d\equiv 5\pmod 8$. Hence $4N+1$ has a divisor $D\equiv 3\pmod 8$ and a prime factor congruent to $3$ or $5$ modulo $8$.
+\end{mainthm}
+
+For odd $N$, that is $n\equiv 5\pmod 8$, a non-existence result is due to Tan and Tho \cite{TT22}; see Section~\ref{sec:earlier}.
+
+\begin{mainthm}\label{thm:B}
+If, in Theorem~\ref{thm:A}, $N\ge 3$, then $v_2(N-2)$ is odd. Equivalently: if $n=(x+y+z)(1/x+1/y+1/z)$ with positive integers $x,y,z$, $n\equiv 1\pmod 4$ and $n\ge 13$, then $n\equiv 9\pmod{32}$ and $v_2(n-9)$ is odd. In particular $N\equiv 18\pmod{32}$ and $N\equiv 66\pmod{128}$ do not occur.
+\end{mainthm}
+
+Together with Tho's theorem that no $n\equiv 0\pmod 4$ is represented by positive integers \cite[Theorem~1.1]{Tho21}, Theorem~\ref{thm:B} leaves $34$ residue classes of $n$ modulo $64$: the $32$ classes with $n\equiv 2,3\pmod 4$, and $n\equiv 9$ and $n\equiv 41\pmod{64}$. Each of them contains a represented $n$ (Proposition~\ref{prop:sharp}), so the congruence is sharp modulo $64$.
+
+The next theorem decides, for each $N$ and each class, whether the local obstruction used in Theorems~\ref{thm:A} and~\ref{thm:B} is present. For a prime $p$ and an integer $m$ we write $m^{\circ}$ for $m$ with all factors $p$ removed; $\leg{\cdot}{p}$ is the Legendre symbol.
+
+\begin{mainthm}\label{thm:C}
+Let $N\ge 3$ and let $\delta$ be a positive squarefree divisor of $n=4N+1$, $\varepsilon=n/\delta$. The quartic $W^2=G_\delta(s,t)$ is everywhere locally soluble if and only if all of the following hold.
+\begin{enumerate}
+\item[(L-2)] $N\equiv 2\pmod 8$, $v_2(N-2)$ is odd, and $\delta\equiv 3\pmod 8$.
+\item[(L-N)] $\leg{-\delta}{p}=1$ for every odd prime $p$ dividing $N$.
+\item[(L-N2)] For every prime $p\ge 5$ dividing $N-2$ with $\leg{-\delta}{p}=-1$: $p\equiv 2\pmod 3$ and $v_p(N-2)$ is even.
+\item[(L-n)] For every prime $p\ge 5$ dividing both $\delta$ and $\varepsilon$: $p\equiv 1\pmod 3$ or $v_p(n)$ is odd.
+\item[(L-3)] If $3\mid n$, let $e=v_3(n)$, $b=v_3(N-2)$, $M=(N-2)/3^b$, and let $^{\circ}$ refer to $p=3$. If $3\nmid\delta$: $\delta\equiv 2\pmod 3$, or $e\ge 2$ and $\varepsilon^{\circ}\equiv 2\pmod 3$. If $3\mid\delta$ and $e=1$: $\varepsilon\equiv 2\pmod 3$. If $3\mid\delta$ and $e\ge 3$: $\delta^{\circ}\equiv 2$ or $\varepsilon^{\circ}\equiv 2\pmod 3$. If $3\mid\delta$ and $e=2$: $b\ge 3$, $\delta^{\circ}\equiv 1\pmod 3$ and $M\equiv 2\pmod 3$.
+\end{enumerate}
+For $N\equiv 2\pmod 8$ the condition at the prime $2$ alone is: $\delta\equiv 7\pmod 8$, or $\delta\equiv 3\pmod 8$ and $v_2(N-2)$ is odd.
+\end{mainthm}
+
+Exactly $18$ values of $N\le 1000$ and exactly $127$ values of $N\le 8000$ have a class $\delta$ satisfying these conditions (Proposition~\ref{prop:counts}). The next theorem shows that there are infinitely many such $N$, and that along the family it gives $E_N$ has no parametric point of infinite order.
+
+\begin{mainthm}\label{thm:D}\leavevmode
+\begin{enumerate}
+\item[(a)] For every integer $m\ge 1$, $N=24m^2+2$ and $\delta=3$ satisfy the conditions of Theorem~\ref{thm:C}; so infinitely many $N$ have an everywhere locally soluble descent quartic. Triangles with $R/r=24m^2+2$ exist for $m=1$, $3$, $4$, $5$, $6$, $13$, $14$, $15$, that is, for $N=26$, $218$, $386$, $602$, $866$, $4058$, $4706$, $5402$.
+\item[(b)] The curves $E_N$ form a rational elliptic surface over the $N$-line with singular fibres $I_6$ at $N=\infty$, $I_3$ at $N=0$, $I_2$ at $N=-1/4$ and $I_1$ at $N=2$, and its Mordell--Weil rank is $0$. For rational $c\neq 0$ and $b\in\{2,0,-1/4\}$ the base change $N=ck^2+b$ is an elliptic K3 surface of Mordell--Weil rank $0$. Hence $E_N$ has no point of infinite order defined over $\Q(m)$ for $N=24m^2+2$, nor over $\Q(k)$ for $N=ak+b$ with $a,b\in\Q$, $a\neq0$.
+\end{enumerate}
+\end{mainthm}
+
+Part (b) rules out a parametric point of infinite order over these families; it says nothing about points over covers of higher degree.
+
+Finally, a search on the everywhere locally soluble classes, together with rational points of $E_N$ found by $2$-descent, gives triangles for $60$ values of $N\le 8000$, among them $46$ values above $999$ (Table~\ref{tab:new}); for example $N=2018$ has the triangle $(229,444925,444969)$ and $N=4706$ the triangle $(97,304261,304317)$. For $N=218$ we show that $E_N$ has rank at least $2$. For $N=98,162,426$, which pass every local test, $E_N$ has rank $0$, so no triangle exists; hence a triangle with $R/r=N\le 1000$ exists exactly for the $16$ values of \cite[Table~1]{Mac05} (Section~\ref{sec:tri}). For seven values of $N$ between $1000$ and $8000$, $E_N$ has rank $1$ or $2$ and every rational point lies on the real component that contains the origin, so again no triangle exists (Proposition~\ref{prop:comp}).
+
+\subsection{Relation to earlier work}\label{sec:earlier}
+
+MacLeod's preprint \cite{Mac05} was published as \cite{Mac10}; Goehl \cite{Goe12} gave a method that produces from one triangle another one with the same ratio. MacLeod's survey \cite[Section~4.5]{Mac16} lists four values, $N=619,683,773,883$, as unsolved: no generator of $E_N$ was found. They are odd, so by Theorem~\ref{thm:A} no triangle exists for them. The survey estimates the ranks of $E_N$ for $N\le 999$ with the help of the conjecture of Birch and Swinnerton-Dyer; Proposition~\ref{prop:selmer} shows without any conjecture that the list of \cite[Table~1]{Mac05} is complete up to $N=1000$.
+
+For Knight's problem, Tho \cite[Theorem~1.1]{Tho21} proved by Hilbert symbols and the product formula that no $n$ divisible by $4$ has a positive representation; Gang et al.\ observe that this also follows from a theorem of Bremner and MacLeod on a related cubic \cite[Theorem~5.1]{BM14}, \cite[Section~1.4]{Gang26}. Tan and Tho \cite{TT22} studied a weighted generalisation and obtained a non-existence result for $4\mid n$ and for $n\equiv 5\pmod 8$ under conditions on the weights that $(a,b,c)=(1,-1,-1)$ satisfies; for Knight's equation with positive $x,y,z$ the second case is that of odd $N$ in Theorem~\ref{thm:A}. Our proof of Theorem~\ref{thm:A} is independent of it and covers all $N$. To our knowledge the full congruence $N\equiv 2\pmod 8$, the sharper statement of Theorem~\ref{thm:B} and the class condition $d\equiv 5\pmod 8$ are new. The method of Theorem~\ref{thm:C} is standard local analysis; to our knowledge the explicit criterion is new.
+
+The surface of Theorem~\ref{thm:D}(b) is known. The cubics $(x+y)(y+z)(z+x)=(n-1)xyz$ are the members of Beauville's pencil $s(x+y)(y+z)(z+x)+t\,xyz=0$, a birational model of the elliptic modular surface of $\Gamma_1(6)$ \cite{Bea82}, \cite[Section~3]{Sch04}; Gang et al.\ identify Knight's cubics with this pencil and derive Mordell--Weil rank $0$ from the Shioda--Tate formula \cite[Proposition~2]{Gang26}. The statement on the K3 base changes is a routine application of the same formula. To our knowledge, Table~\ref{tab:new} is the first list of triangles with $R/r=N$ beyond $N=999$.
+
+For the ratio of the circumradius to an exradius, Halbeisen, Hungerb\"uhler and Shamsi Zargar \cite{HHZ} give the analogous elliptic curves and a table for $1\le N\le 50$. Unlike the incircle case, the integer values of that ratio satisfy no congruence modulo $16$, $3$ or $5$ (Section~\ref{sec:neighbours}).
+
+\subsection{Methods}
+
+A triangle gives a rational point of $E_N$ on the bounded real component, and descent by the $2$-isogeny with kernel $(0,0)$ turns it into a rational point of one quartic \eqref{eq:Fd} with $d<0$. A rational point is in particular a point over the $2$-adic numbers and over the $p$-adic numbers for every prime $p$. For $N\not\equiv 2\pmod 8$ every class $d<0$ fails at one of these places: at $2$ by a computation modulo $16$ or by comparing $2$-adic valuations, or at an odd prime $p$ dividing $N$, where the quartic is a constant times a square modulo $p$ and so has no point when that constant is not a square. Quadratic reciprocity shows that one of these cases always applies. Theorem~\ref{thm:B} refines the $2$-adic step for the class that survives. Theorem~\ref{thm:C} carries out the same analysis at every prime, with Hensel's lemma for the existence of points; Theorem~\ref{thm:D} checks the conditions on a quadratic family and counts fibre components on the elliptic surface.
+
+Theorems~\ref{thm:A} to~\ref{thm:D} are proved by hand. The counts of Proposition~\ref{prop:counts}, the representatives of Proposition~\ref{prop:sharp}, the triangles of Table~\ref{tab:new}, the Selmer groups and searches of Section~\ref{sec:tri} and the statements of Section~\ref{sec:neighbours} are computed in exact integer arithmetic (Section~\ref{sec:comp}).
+
+\section{From triangles to the descent quartic}\label{sec:setup}
+
+\begin{lemma}\label{lem:Rr}
+Let $a,b,c$ be the sides of a nondegenerate triangle and $x=b+c-a$, $y=c+a-b$, $z=a+b-c$. Then $R/r=(x+y)(y+z)(z+x)/(4xyz)$. Hence $R/r=N$ if and only if $(x+y+z)(xy+yz+zx)=(4N+1)\,xyz$.
+\end{lemma}
+
+\begin{proof}
+Let $\sigma=(a+b+c)/2$ and let $\Delta$ be the area. Then $R=abc/(4\Delta)$ and $r=\Delta/\sigma$, so $R/r=abc\,\sigma/(4\Delta^2)$. By Heron's formula and $\sigma-a=x/2$, $\sigma-b=y/2$, $\sigma-c=z/2$ we get $\Delta^2=\sigma xyz/8$, so $R/r=2abc/(xyz)$. Since $y+z=2a$, $z+x=2b$, $x+y=2c$, this is $(x+y)(y+z)(z+x)/(4xyz)$. Finally $(x+y)(y+z)(z+x)=(x+y+z)(xy+yz+zx)-xyz$.
+\end{proof}
+
+Conversely, any positive rationals $x,y,z$ give a nondegenerate triangle with sides $(y+z)/2$, $(z+x)/2$, $(x+y)/2$, which can be scaled to integers without changing $R/r$. By the inequality between the arithmetic and harmonic means, $(x+y+z)(1/x+1/y+1/z)\ge 9$, with equality only for $x=y=z$; so $N\ge 2$, and $N=2$ only for the equilateral triangle. We write $A=2A'$, so that $E_N$ is $v^2=u^3+Au^2+nu$.
+
+\begin{lemma}\label{lem:point}
+Let $x,y,z$ be positive rationals with $(x+y+z)(xy+yz+zx)=n\,xyz$, $n=4N+1$. Put
+\[
+u=-\frac{xy+yz+zx}{y^2},\qquad v=\frac{2N(x-z)}{x+z}\,u .
+\]
+Then $(u,v)$ is a rational point of $E_N$ with $u<0$.
+\end{lemma}
+
+\begin{proof}
+Clearly $u<0$. Put $u'=-y(x+y+z)/(xz)$ and $\mu=2N(x-z)/(x+z)$. Then $uu'=(x+y+z)(xy+yz+zx)/(xyz)=n$. We show $u+u'=\mu^2-A$. From the hypothesis, $n-1=(x+y)(y+z)(z+x)/(xyz)$ and $n+1=[(x+y)(y+z)(z+x)+2xyz]/(xyz)$. Since $\mu^2-A=4N^2(x-z)^2/(x+z)^2-4N^2+4N+2=(n+1)-(n-1)^2xz/(x+z)^2$, putting $P=(x+y)(y+z)$ we obtain
+\[
+\mu^2-A=\frac{yP(x+z)+2xy^2z-P^2}{xy^2z}.
+\]
+With $e_2=xy+yz+zx$ we have $P=y^2+e_2$ and $yP(x+z)-P^2=P\bigl(y(x+z)-P\bigr)=-P(y^2+xz)$, so the numerator is
+\[
+-(y^2+e_2)(y^2+xz)+2xy^2z=-\bigl(y^4+e_2y^2-xzy^2+e_2xz\bigr)=-\bigl(y^3(x+y+z)+e_2xz\bigr),
+\]
+using $e_2y^2-xzy^2=y^3(x+z)$. On the other hand $u+u'=-[e_2xz+y^3(x+y+z)]/(xy^2z)$. So $u$ and $u'$ are the roots of $T^2-(\mu^2-A)T+n$, hence $u^2+(A-\mu^2)u+n=0$, and multiplying by $u$ gives $u^3+Au^2+nu=\mu^2u^2=v^2$.
+\end{proof}
+
+\begin{lemma}\label{lem:descent}
+Let $A,B$ be integers with $B\ne0$ and let $(u,v)$ be a rational point of $v^2=u^3+Au^2+Bu$ with $u\ne0$. Then $u=d\,s^2/t^2$ with $d$ squarefree, $d\mid B$, integers $s,t\ge 1$, $\gcd(s,t)=1$, $\operatorname{sign}d=\operatorname{sign}u$, and $d s^4+As^2t^2+(B/d)t^4=W^2$ for an integer $W$, with $W=0$ when $v=0$.
+\end{lemma}
+
+\begin{proof}
+Write $u=p/q$ and $v=r/w$ in lowest terms with $q,w\ge1$. Then $r^2q^3=w^2(p^3+Ap^2q+Bpq^2)$. The bracket is congruent to $p^3$ modulo $q$ and $\gcd(p,q)=1$, so it is prime to $q$; hence $q^3\mid w^2$, and $\gcd(r,w)=1$ gives $w^2\mid q^3$. So $w^2=q^3$, and $q=t^2$, $w=t^3$ for an integer $t\ge 1$, and $r^2=pM$ with $M=p^2+Apt^2+Bt^4$. Write $p=ds^2$ with $d$ squarefree and $s\ge1$. If $M=0$ put $W=0$. Otherwise $dM=r^2/s^2$ is the square of a rational number, hence of an integer $q_1$; as $d$ is squarefree and $d\mid q_1^2$, we get $d\mid q_1$ and $M=dW^2$ with $W=q_1/d$. In both cases $M=dW^2$. Now $d\mid p$ and $d\mid M$, and $\gcd(p,M)=\gcd(p,Bt^4)=\gcd(p,B)$ because $\gcd(p,t)=1$; so $d\mid B$. Dividing $M=dW^2$ by $d$ gives the quartic. Finally $\gcd(s,t)=1$ because $s^2\mid p$, and $\operatorname{sign}d=\operatorname{sign}p$. If $v=0$ then $r=0$, so $M=0$ and $W=0$.
+\end{proof}
+
+For $E_N$ we take $A=2A'$ and $B=n$; the quartic of Lemma~\ref{lem:descent} is \eqref{eq:Fd}. Since $F_d$ is homogeneous of degree $4$, every local point can be scaled to a \emph{primitive} one, with $s,t\in\Z_p$ not both divisible by $p$; then $W\in\Z_p$. We use one identity throughout: for $X=d s^2+A't^2$,
+\begin{equation}\label{eq:I}
+d\,F_d(s,t)=X^2-K\,t^4,\qquad K=A'^2-n=4N^3(N-2).
+\end{equation}
+Indeed $X^2-dF_d=(A'^2-n)t^4$. We also use the standard facts that a $p$-adic unit is a square if and only if it is a square modulo $p$ for odd $p$, and if and only if it is $\equiv 1\pmod 8$ for $p=2$, and Hensel's lemma: if $h\in\Z_p[X]$, $p$ is odd and $h'(x_0)$ is a unit, then $h$ maps $x_0+p\Z_p$ onto $h(x_0)+p\Z_p$.
+
+\section{Proof of Theorem~\ref{thm:A}}\label{sec:A}
+
+\begin{lemma}\label{lem:Ta}
+Let $d$ be a squarefree divisor of $n$ with $d\equiv 3\pmod 4$. Then $W^2=F_d(s,t)$ has no point over $\Q_2$.
+\end{lemma}
+
+\begin{proof}
+Take a primitive point and put $e=n/d$. Since $de=n\equiv 1\pmod 4$, also $e\equiv 3\pmod 4$, and $A=2A'\equiv 2\pmod 4$. If $t$ is even and $s$ odd, then $As^2t^2\equiv 0\pmod 8$ and $et^4\equiv 0\pmod{16}$, so $F_d\equiv d\equiv 3\pmod 4$, not a square. If $s$ is even and $t$ odd, likewise $F_d\equiv e\equiv 3\pmod 4$. If $s,t$ are odd, then $s^4\equiv t^4\equiv 1\pmod{16}$ and $s^2t^2\equiv 1\pmod 8$, so $F_d\equiv d+e+A\pmod{16}$. As $4$ divides $1+d$ and $1+e$, $(1+d)(1+e)=1+d+e+n\equiv 0\pmod{16}$, so $F_d\equiv A-1-n=4N^2-8N-4\pmod{16}$. This is $8$ for odd $N$ and $12$ for even $N$, while the squares modulo $16$ are $0,1,4,9$.
+\end{proof}
+
+\begin{lemma}\label{lem:S}
+Let $d$ be an odd integer and suppose $dW^2=X^2-g$ in $\Q_2$ with $X\ne0$ and $v_2(g)\ge v_2(X^2)+3$. Then $d\equiv 1\pmod 8$.
+\end{lemma}
+
+\begin{proof}
+$X^2-g=X^2(1-g/X^2)$ and $1-g/X^2\equiv 1\pmod 8$ is a nonzero square in $\Z_2$. So $W\ne0$ and $d=(X/W)^2(1-g/X^2)$ is a square in $\Q_2$; an odd integer that is a square in $\Q_2$ is $\equiv 1\pmod 8$.
+\end{proof}
+
+\begin{lemma}\label{lem:Tb}
+Let $N\equiv 0,4,6\pmod 8$ and let $d$ be a squarefree divisor of $n$ with $d\equiv 5\pmod 8$. Then $W^2=F_d(s,t)$ has no point over $\Q_2$.
+\end{lemma}
+
+\begin{proof}
+Take a primitive point. Since $N$ is even, $n\equiv 1\pmod 8$, so $e=n/d\equiv d\equiv 5\pmod 8$; and $A'$ is odd. If $t=2t'$ and $s$ is odd, then $F_d=ds^4+4As^2t'^2+16et'^4$ with $4A\equiv 8\pmod{16}$, so $F_d\equiv 5\pmod 8$, not a square; symmetrically if $s$ is even. Let $s,t$ be odd, and use \eqref{eq:I}: $dW^2=X^2-Kt^4$ with $X=ds^2+A't^2$.
+
+If $4\mid N$, with $v_2(N)=\nu\ge 2$, then $A'\equiv -1\pmod 8$, so $X\equiv 4\pmod 8$ and $v_2(X^2)=4$, while $v_2(Kt^4)=2+3\nu+1\ge 9$ because $N-2\equiv 2\pmod 4$. Lemma~\ref{lem:S} gives $d\equiv 1\pmod 8$, a contradiction.
+
+If $N\equiv 6\pmod 8$, write $N=2k$ with $k\equiv 3\pmod 4$. Then $A'=8k^2-4k-1\equiv 3\pmod 8$, so $X\equiv 0\pmod 8$, and $K=64k^3(k-1)=128c'$ with $c'=k^3(k-1)/2$ odd; so $v_2(Kt^4)=7$. If $v_2(X)\ge 4$, then $v_2(X^2-Kt^4)=7$ is odd, but it equals $v_2(dW^2)$, which is even. If $v_2(X)=3$, write $X=8X'$ with $X'$ odd; then $X^2-Kt^4=64(X'^2-2c't^4)$ and $w=X'^2-2c't^4\equiv 1-2c'\equiv 3\pmod 4$. So $W=8W'$ with $dW'^2=w$, and $W'$ is odd; but $dW'^2\equiv d\equiv 1\pmod 4$.
+\end{proof}
+
+\begin{lemma}\label{lem:P}
+Let $p$ be an odd prime dividing $N$ and $d$ a squarefree divisor of $n$ with $\leg dp=-1$. Then $W^2=F_d(s,t)$ has no point over $\Q_p$.
+\end{lemma}
+
+\begin{proof}
+Since $p\mid N$ and $d\mid 4N+1$, $p\nmid d$. Modulo $p$ we have $A=-2$ and $n\equiv 1$, so $dF_d\equiv d^2s^4-2ds^2t^2+t^4=(ds^2-t^2)^2$. Take a primitive point. If $ds^2-t^2\not\equiv 0$, then $dW^2\equiv (ds^2-t^2)^2\not\equiv 0\pmod p$, so $W$ is a unit and $d\equiv ((ds^2-t^2)/W)^2$ is a square modulo $p$, a contradiction. If $ds^2\equiv t^2$, then $s\equiv t\equiv 0\pmod p$ since $d$ is a non-residue, contradicting primitivity.
+\end{proof}
+
+\begin{lemma}\label{lem:J}
+Let $N=2^aN'$ with $N'$ odd, let $D\ge1$ be an odd squarefree divisor of $n$ and $d=-D$. Then the Jacobi symbol $\leg d{N'}$ equals $\leg{-1}{N'}\leg 2D^a$ if $D\equiv 1\pmod 4$, and $-\leg 2D^a$ if $D\equiv 3\pmod 4$.
+\end{lemma}
+
+\begin{proof}
+$\gcd(D,N')=1$ since $D\mid 4N+1$. From $2^{a+2}N'\equiv -1\pmod D$ we get $\leg{N'}{D}=\leg{-1}D\leg 2D^{a}$. Quadratic reciprocity for the coprime odd positive integers $D,N'$ gives $\leg D{N'}=\leg{N'}D(-1)^{\frac{D-1}2\frac{N'-1}2}$. If $D\equiv 1\pmod 4$, then $\leg d{N'}=\leg{-1}{N'}\leg D{N'}=\leg{-1}{N'}\leg{N'}D=\leg{-1}{N'}\leg 2D^a$, as $\leg{-1}D=1$. If $D\equiv 3\pmod 4$, the reciprocity sign is $\leg{-1}{N'}$, so $\leg d{N'}=\leg{N'}D=\leg{-1}D\leg 2D^a=-\leg 2D^a$.
+\end{proof}
+
+If $\leg d{N'}=-1$, then $N'>1$, and since the Jacobi symbol is the product of the Legendre symbols over the prime factors of $N'$, some odd prime $p\mid N$ has $\leg dp=-1$; Lemma~\ref{lem:P} applies at $p$.
+
+\begin{theorem}\label{thm:local}
+Let $N\ge1$, $N\not\equiv 2\pmod 8$, and let $d<0$ be a squarefree divisor of $n$. Then $W^2=F_d(s,t)$ has no point over $\Q_2$ or no point over $\Q_p$ for some odd prime $p\mid N$: at $2$ if $d\equiv 3\pmod 4$, or if $N$ is even and $d\equiv 5\pmod 8$; otherwise at an odd prime $p\mid N$ with $\leg dp=-1$. For $N\equiv 2\pmod 8$ and a squarefree divisor $d<0$ of $n$: if $W^2=F_d$ has points over $\Q_2$ and over $\Q_p$ for every odd prime $p\mid N$, then $d\equiv 5\pmod 8$.
+\end{theorem}
+
+\begin{proof}
+Let $D=-d$; $d$ is odd because $n$ is. If $N$ is odd and $D\equiv 3\pmod 4$, Lemma~\ref{lem:J} with $a=0$ gives $\leg dN=-1$, and Lemma~\ref{lem:P} applies. If $N$ is odd and $D\equiv 1\pmod 4$, then $d\equiv 3\pmod 4$ and Lemma~\ref{lem:Ta} applies. Let $N$ be even. If $d\equiv 3\pmod 4$, Lemma~\ref{lem:Ta} applies; if $d\equiv 5\pmod 8$ and $N\not\equiv 2\pmod 8$, Lemma~\ref{lem:Tb}; if $d\equiv 1\pmod 8$, then $D\equiv 7\pmod 8$, so $\leg 2D=1$ and $D\equiv 3\pmod 4$, and Lemma~\ref{lem:J} gives $\leg d{N'}=-1$, so Lemma~\ref{lem:P} applies. These cases exhaust all $d$. For $N\equiv 2\pmod 8$ the same arguments exclude $d\equiv 3\pmod 4$ and $d\equiv 1\pmod 8$, which leaves $d\equiv 5\pmod 8$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:A}]
+By Lemma~\ref{lem:Rr}, $x,y,z$ are positive integers with $(x+y+z)(xy+yz+zx)=n\,xyz$. By Lemma~\ref{lem:point}, $u=-(xy+yz+zx)/y^2<0$ is the first coordinate of a rational point of $E_N$, and by Lemma~\ref{lem:descent}, $u=ds^2/t^2$ with $d<0$ squarefree, $d\mid n$, and a primitive integral point of $W^2=F_d(s,t)$, which is a point over $\Q_p$ for every $p$. By Theorem~\ref{thm:local}, $N\equiv 2\pmod 8$ and $d\equiv 5\pmod 8$. The class $d$ is the squarefree part of $u$, that is, of $-(xy+yz+zx)$, and it does not change when $(x,y,z)$ is scaled. So $D=-d\equiv 3\pmod 8$ divides $n$. A product of primes that are all $\equiv\pm1\pmod 8$ is $\equiv\pm1\pmod 8$; hence $D$, and so $n$, has a prime factor $\equiv 3$ or $5\pmod 8$.
+\end{proof}
+
+For example, MacLeod's triangle $(11,39,49)$ with $N=26$ (Figure~\ref{fig:tri}) has $(x,y,z)=(77,21,1)$, $xy+yz+zx=1715=35\cdot 7^2$, so $d=-35\equiv 5\pmod 8$ and $35\mid 105=4N+1$.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=0.055]
+\draw[gray] (24.5,-46.4767) circle (52.5389);
+\draw[thick] (0,0) -- (49,0) -- (38.7857,4.0827) -- cycle;
+\fill (24.5,-46.4767) circle (0.9);
+\node[below] at (24.5,-46.4767) {\small $O$};
+\node[below left] at (0,0) {\small $A$};
+\node[below right] at (49,0) {\small $B$};
+\node[above] at (38.7857,4.0827) {\small $C$};
+\draw[dashed] (30,-3) rectangle (50,7);
+\end{tikzpicture}
+\qquad
+\begin{tikzpicture}[scale=0.34]
+\draw[thick] (30,0) -- (49,0) -- (38.7857,4.0827) -- (30,3.1579);
+\draw[thick,dotted] (30,0) -- (29,0);
+\draw[thick,dotted] (30,3.1579) -- (29,3.0526);
+\draw (38.5,2.0207) circle (2.0207);
+\fill (38.5,2.0207) circle (0.08);
+\node[below right] at (38.5,2.0207) {\small $I$};
+\node[below right] at (49,0) {\small $B$};
+\node[above] at (38.7857,4.0827) {\small $C$};
+\end{tikzpicture}
+\caption{The triangle with sides $BC=11$, $CA=39$, $AB=49$, for which $R/r=26$. Left: the triangle and its circumcircle, centre $O$, radius $R=21021/\sqrt{160083}\approx 52.54$. Right: the part in the dashed box, enlarged, with the incircle, centre $I$, radius $r=\sqrt{160083}/198\approx 2.021$. Coordinates: $A=(0,0)$, $B=(49,0)$, $C=(3801/98,\sqrt{160083}/98)$.}\label{fig:tri}
+\end{figure}
+
+\section{The \texorpdfstring{$2$}{2}-adic sharpening}\label{sec:B}
+
+\begin{lemma}\label{lem:two}
+Let $N\equiv 2\pmod 8$, $N\ge 10$, $\beta=v_2(N-2)$, and let $\delta$ be a positive squarefree divisor of $n$. Then $W^2=G_\delta(s,t)$ has a point over $\Q_2$ if and only if $\delta\equiv 7\pmod 8$, or $\delta\equiv 3\pmod 8$ and $\beta$ is odd.
+\end{lemma}
+
+\begin{proof}
+If $\delta\equiv 1\pmod 4$, then $-\delta\equiv 3\pmod 4$ and Lemma~\ref{lem:Ta} gives no point. If $\delta\equiv 7\pmod 8$, then $G_\delta(1,0)=-\delta\equiv 1\pmod 8$ is a square. Let $\delta\equiv 3\pmod 8$. Write $N=2+8j$. Then $A'=3+48j+128j^2\equiv 3\pmod 8$ and $n\equiv 1\pmod 8$, so $\varepsilon\equiv\delta^{-1}n\equiv\delta\pmod 8$. Moreover $\beta\ge 3$ and $\kappa=v_2(K)=v_2(4N^3)+\beta=5+\beta$, since $N/2$ is odd. Take a primitive $(s,t)$. If $s$ is even and $t$ odd, then $G_\delta\equiv-\varepsilon t^4\equiv 5\pmod 8$, and if $t$ is even and $s$ odd, $G_\delta\equiv-\delta\equiv 5\pmod 8$; neither is a square.
+
+Let $s,t$ be odd. Then $\rho=(s/t)^2$ runs over all of $1+8\Z_2$, and $G_\delta=t^4h(\rho)$ with $h(\rho)=-\delta\rho^2+2A'\rho-\varepsilon$. By \eqref{eq:I}, $-\delta h(\rho)=y^2-K$ with $y=\delta\rho-A'$, and $y$ runs over the coset $(\delta-A')+8\Z_2=8\Z_2$. So a point with $s,t$ odd exists if and only if $y^2-K\in-\delta\,(\Q_2^*)^2\cup\{0\}$ for some $y\in 8\Z_2$, and the class $-\delta(\Q_2^*)^2$ consists of the elements of even valuation whose unit part is $\equiv 5\pmod 8$. Write $K=2^\kappa K^{\circ}$ with $K^{\circ}$ odd. If $\beta$ is odd, $\kappa$ is even and $\kappa\ge 8$; take $y=2^{\kappa/2-1}y^{\circ}$ with $y^{\circ}$ odd, which lies in $8\Z_2$. Then $y^2-K=2^{\kappa-2}(y^{\circ 2}-4K^{\circ})$ with $y^{\circ2}-4K^{\circ}\equiv 1-4\equiv 5\pmod 8$, so a point exists. If $\beta$ is even, $\kappa$ is odd. For $y=0$ or $2v_2(y)>\kappa$ the valuation of $y^2-K$ is $\kappa$, odd. For $2v_2(y)=\kappa-1$ the unit part is $y^{\circ2}-2K^{\circ}\equiv 3\pmod 4$, and for $2v_2(y)\le\kappa-3$ it is $\equiv 1\pmod 8$. In no case is $y^2-K$ zero or in the class of $-\delta$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:B}]
+Let $N\ge3$. By Theorem~\ref{thm:A}, $N\equiv 2\pmod 8$, so $N\ge 10$, and the class of the triangle is $d=-\delta$ with $\delta\equiv 3\pmod 8$. The quartic $W^2=G_\delta(s,t)$ has a rational point, hence a point over $\Q_2$, and Lemma~\ref{lem:two} gives that $v_2(N-2)$ is odd. In terms of $n=4N+1$: $n\equiv 9\pmod{32}$ and $v_2(n-9)=v_2(N-2)+2$. The theorem excludes $N\equiv 2+2^{2j}\pmod{2^{2j+1}}$ for every $j\ge2$, where $v_2(N-2)=2j$; the cases $j=2,3$ are $N\equiv 18\pmod{32}$ and $N\equiv 66\pmod{128}$.
+\end{proof}
+
+For the triangles of MacLeod's table with $N\ge 26$ and of Table~\ref{tab:new}, $v_2(N-2)$ takes the values $3,5,7,9$; for instance $N=674$ and $N=866$ have $v_2(N-2)=5$, $N=386$ has $v_2(N-2)=7$, and $N=3586$ has $v_2(N-2)=9$.
+
+\begin{proposition}\label{prop:sharp}
+Each of the $34$ residue classes modulo $64$ allowed by \cite[Theorem~1.1]{Tho21} and Theorem~\ref{thm:B}, namely the $32$ classes $n\equiv 2,3\pmod 4$ and the classes $n\equiv 9,41\pmod{64}$, contains an $n=(x+y+z)(1/x+1/y+1/z)$ with positive integers $x,y,z$; Table~\ref{tab:classes} gives one for each class. The values $v_2(n-9)=5,7,9$ all occur, for $n=105,2697,1545$, which come from MacLeod's triangles with $N=26,674,386$.
+\end{proposition}
+
+\begin{table}[ht]
+\centering\footnotesize
+\begin{tabular}{rrl@{\quad}rrl@{\quad}rrl}
+$n\bmod 64$ & $n$ & $(x,y,z)$ & $n\bmod 64$ & $n$ & $(x,y,z)$ & $n\bmod 64$ & $n$ & $(x,y,z)$\\\hline
+2 & 322 & $(55,5723,11682)$ & 23 & 535 & $(14,1677,5719)$ & 43 & 555 & $(14,93,6634)$\\
+3 & 131 & $(1,35,90)$ & 26 & 26 & $(1,6,14)$ & 46 & 494 & $(26,690,11635)$\\
+6 & 326 & $(2,55,570)$ & 27 & 1691 & $(2,493,2871)$ & 47 & 495 & $(14,3002,3857)$\\
+7 & 135 & $(703,24206,66378)$ & 30 & 30 & $(10,77,165)$ & 50 & 370 & $(1,77,286)$\\
+9 & 9 & $(1,1,1)$ & 31 & 95 & $(138,357,8855)$ & 51 & 179 & $(3,65,442)$\\
+10 & 10 & $(1,2,2)$ & 34 & 34 & $(1,6,21)$ & 54 & 54 & $(55,595,2002)$\\
+11 & 11 & $(1,2,3)$ & 35 & 35 & $(3,10,65)$ & 55 & 55 & $(1,14,35)$\\
+14 & 14 & $(2,3,10)$ & 38 & 294 & $(5,570,874)$ & 58 & 442 & $(70,3905,26341)$\\
+15 & 15 & $(1,2,6)$ & 39 & 2215 & $(1,611,1598)$ & 59 & 59 & $(2,15,85)$\\
+18 & 18 & $(2,10,15)$ & 41 & 105 & $(1,21,77)$ & 62 & 126 & $(3,114,247)$\\
+19 & 851 & $(1,234,611)$ & 42 & 298 & $(2,85,493)$ & 63 & 63 & $(5,119,170)$\\
+22 & 854 & $(10,738,7667)$ &  & &  &  & & \\
+\end{tabular}
+\caption{One represented $n=(x+y+z)(1/x+1/y+1/z)$ in each class modulo $64$ not excluded by \cite[Theorem~1.1]{Tho21} and Theorem~\ref{thm:B}.}\label{tab:classes}
+\end{table}
+
+In triangle terms, $R/r=(n-1)/4$, so for an integer $n$ the ratio $R/r$ lies in $\Z$, $\Z+\frac14$, $\Z+\frac12$ or $\Z+\frac34$. By \cite[Theorem~1.1]{Tho21}, $R/r$ is never an integer plus $\frac34$; Proposition~\ref{prop:sharp} shows that the other three cases occur.
+
+\section{The exact local conditions}\label{sec:C}
+
+In this section $N\ge3$, $\delta$ is a positive squarefree divisor of $n$, $\varepsilon=n/\delta$, and $G=G_\delta$. Since $n$ is odd, so are $\delta$ and $\varepsilon$. We use three facts: $\gcd(n,N)=1$; $\gcd(n,N-2)$ divides $9$, because $n=4(N-2)+9$; and for an odd prime $p\mid n$ we have $4N\equiv-1$, hence $A'\equiv -3/8$ and $2A'\equiv -3/4\pmod p$, so that $p\mid A'$ only for $p=3$, and $\leg{2A'}p=\leg{-3}p$ for $p\ge5$.
+
+\begin{lemma}\label{lem:good}
+(a) $W^2=G(s,t)$ has a real point. (b) It has a point over $\Q_p$ for every odd prime $p$ not dividing $nN(N-2)$.
+\end{lemma}
+
+\begin{proof}
+(a) The polynomial $-\delta\rho^2+2A'\rho-\varepsilon$ has discriminant $4A'^2-4n=4K>0$, positive sum of roots $2A'/\delta$ and positive product $\varepsilon/\delta$, so it is positive between two positive roots; take $\rho=s^2$ there and $t=1$.
+(b) The binary quartic $G$ has discriminant $16\,n\,(4K)^2$, a $p$-adic unit, so $W^2=G(s,t)$ defines a nonsingular curve of genus one over $\mathbb F_p$, which has a point over $\mathbb F_p$ \cite[Corollary~IV.9.3]{Mil06}. If the point has $t=0$, then $-\delta$ is a nonzero square modulo $p$, and $(1,0)$ gives a point over $\Q_p$. If $t\ne0$ and $W\ne0$, then $G(s,t)$ is a nonzero square modulo $p$, hence a square in $\Z_p$. If $t\ne0$ and $W=0$, then $s/t$ is a simple root of $G(X,1)$ modulo $p$, which lifts by Hensel's lemma to a root in $\Z_p$.
+\end{proof}
+
+\begin{lemma}\label{lem:N}
+Let $p$ be an odd prime dividing $N$. Then $W^2=G$ has a point over $\Q_p$ if and only if $\leg{-\delta}p=1$.
+\end{lemma}
+
+\begin{proof}
+Since $p\nmid n$, $G(1,0)=-\delta$ is a $p$-adic unit; if $\leg{-\delta}p=1$ it is a square, and $(1,0)$ is a point. If $\leg{-\delta}p=-1$, Lemma~\ref{lem:P} with $d=-\delta$ gives no point.
+\end{proof}
+
+\begin{lemma}\label{lem:N2}
+Let $p\ge5$ be a prime dividing $N-2$. Then $W^2=G$ has a point over $\Q_p$ if and only if $\leg{-\delta}p=1$, or $p\equiv 2\pmod 3$ and $v_p(N-2)$ is even.
+\end{lemma}
+
+\begin{proof}
+$p\nmid nN$. Modulo $p$ we have $N\equiv 2$, $A'\equiv 3$, $n\equiv 9$, so $G\equiv -\delta^{-1}(\delta s^2-3t^2)^2$. If $\leg{-\delta}p=1$, $(1,0)$ works. Let $\leg{-\delta}p=-1$. By \eqref{eq:I}, $G$ is a square in $\Q_p$ if and only if $Y=X^2-Kt^4$, with $X=\delta s^2-A't^2$, lies in $-\delta\,\sq\cup\{0\}$; this is the class of non-residue units times even powers of $p$. Let $k=v_p(K)=v_p(N-2)\ge1$. If $p\mid t$, then $s$ is a unit and $Y\equiv X^2\equiv\delta^2s^4$ is a nonzero square modulo $p$: no. Let $t$ be a unit; we may take $t=1$. If $X$ is a unit, $Y\equiv X^2$: no. A zero of $X$ modulo $p$ needs $\leg{3\delta}p=1$, and $\leg{3\delta}p=\leg{-3}p\leg{-\delta}p=-\leg{-3}p$. If $p\equiv 1\pmod 3$, then $\leg{-3}p=1$ and $X$ is always a unit: no point. If $p\equiv 2\pmod 3$, $\delta s^2-A'$ has a simple unit root modulo $p$, and by Hensel's lemma $X$ takes every value in $p\Z_p$. If $k$ is odd, then for $X\in p\Z_p$ either $2v_p(X)<k$, and $Y$ is $X^2$ times a unit $\equiv1\pmod p$, a square; or $X=0$ or $2v_p(X)>k$, and $v_p(Y)=k$ is odd: no point. If $k$ is even, take $X=p^{k/2}x$ with $x\in\Z_p$; then $Y=p^k(x^2-K^{\circ})$ with $K^{\circ}=K/p^k$ a unit. The curve $w^2=x^2-K^{\circ}$ has $p-1$ points over $\mathbb F_p$ (factor $(x-w)(x+w)=K^{\circ}$), so $\sum_x\leg{x^2-K^{\circ}}p=-1$, and the number of $x$ modulo $p$ with $\leg{x^2-K^{\circ}}p=-1$ is $(p-\leg{K^{\circ}}p)/2\ge 2$. For such $x$, $Y\in-\delta\,\sq$.
+\end{proof}
+
+\begin{lemma}\label{lem:n}
+Let $p\ge5$ be a prime dividing $n$. Then $W^2=G$ has no point over $\Q_p$ if $p$ divides both $\delta$ and $\varepsilon$, $p\equiv 2\pmod 3$ and $v_p(n)$ is even, and it has one in every other case.
+\end{lemma}
+
+\begin{proof}
+Here $2A'$ is a unit with $\leg{2A'}p=\leg{-3}p$. If $p\nmid\delta$, then $p\mid\varepsilon$ and $G\equiv s^2(-\delta s^2+2A't^2)\pmod p$. The conic $w^2=-\delta x^2+2A'y^2$ is nonsingular modulo $p$ and has $p+1\ge6$ projective points, at most two with $x=0$ and at most two with $w=0$; a point with $xw\ne0$ gives $G(x,y)\equiv(xw)^2\ne0$, a square. If $p\mid\delta$ and $p\nmid\varepsilon$, the same argument applies to $G\equiv t^2(2A's^2-\varepsilon t^2)$.
+
+Let $p$ divide $\delta$ and $\varepsilon$, so $e=v_p(n)\ge2$, $\delta=p\delta_1$, $\varepsilon=p^{e-1}\varepsilon_1$. If $\leg{-3}p=1$, then $s=t=1$ gives $G\equiv 2A'$, a nonzero square. Let $\leg{-3}p=-1$, that is, $p\equiv 2\pmod 3$. If $s,t$ are units, $G\equiv 2A's^2t^2$ is a non-residue unit. If $s$ is a unit and $p\mid t$, $v_p(G)=1$. Let $t=1$ and $v_p(s)=\sigma\ge1$; the three terms of $G$ have valuations $1+4\sigma$, $2\sigma$ and $e-1$. If $2\sigma<e-1$, $G$ is $p^{2\sigma}$ times a non-residue unit. If $2\sigma>e-1$, $v_p(G)=e-1$. So for even $e$ there is no point. For odd $e\ge3$ take $\sigma=(e-1)/2$ and $s=p^\sigma x$: then $G=p^{e-1}(2A'x^2-\varepsilon_1-\delta_1p^ex^4)$. The affine conic $w^2=2A'x^2-\varepsilon_1$ has no points at infinity because $2A'$ is a non-residue, so it has $p+1\ge 6$ affine points, at most four with $xw=0$; a point with $xw\ne0$ makes $G$ an even power of $p$ times a unit square.
+\end{proof}
+
+\begin{lemma}\label{lem:three}
+Let $N\equiv 2\pmod 3$. Then $W^2=G$ has a point over $\Q_3$ if and only if condition (L-3) of Theorem~\ref{thm:C} holds.
+\end{lemma}
+
+\begin{proof}
+Write $N=2+3^bM$ with $b\ge1$, $3\nmid M$. Then $A'=3+2\cdot3^{b+1}M+2\cdot3^{2b}M^2=3a$ with $a\equiv 1\pmod 3$, and $n=9+4\cdot3^bM$. So $e=1$ if $b=1$; if $b=2$, $e=2$ when $M\equiv 1$ and $e\ge3$ when $M\equiv 2\pmod 3$; if $b\ge3$, $e=2$. We have $G=-\delta s^4+6as^2t^2-\varepsilon t^4$, and a $3$-adic unit is a square if and only if it is $\equiv1\pmod 3$.
+
+\emph{Case I: $3\nmid\delta$}, so $v_3(\varepsilon)=e$. If $s$ is a unit, $G\equiv-\delta s^4\pmod 3$, a square exactly when $\delta\equiv 2$. Let $\delta\equiv 1$, $t=1$ and $v_3(s)=\sigma\ge1$; the terms have valuations $4\sigma$, $1+2\sigma$, $e$. If $1+2\sigma<e$, $v_3(G)$ is odd. If $1+2\sigma>e$, $v_3(G)=e$ with unit part $-\varepsilon^{\circ}$, a square exactly when $e$ is even and $\varepsilon^{\circ}\equiv 2$. If $1+2\sigma=e$ (so $e\ge3$ odd), then $G=3^eh$ with $h=2as^{\circ2}-\varepsilon^{\circ}-3^{e-2}\delta s^{\circ4}\equiv 2-\varepsilon^{\circ}$; for $\varepsilon^{\circ}\equiv1$, $v_3(G)=e$ is odd, and for $\varepsilon^{\circ}\equiv 2$ we have $h(1)\equiv0$ and $h'(1)\equiv 1\pmod 3$, so $h$ takes the value $3$ and $G=3^{e+1}$ is a square. Hence a point exists if and only if $\delta\equiv 2$, or $e\ge2$ and $\varepsilon^{\circ}\equiv 2$.
+
+\emph{Case II: $3\mid\delta$ and $e=1$.} Then $3\nmid\varepsilon$ and $G(t,s)$ is the quartic with $\delta$ and $\varepsilon$ exchanged; Case I gives: a point exists if and only if $\varepsilon\equiv 2\pmod 3$.
+
+\emph{Case III: $3\mid\delta$ and $e\ge2$}, $\delta=3\delta^{\circ}$, $\varepsilon=3^{e-1}\varepsilon^{\circ}$. (a) If $s$ is a unit and $3\mid t$, $v_3(G)=1$. (b) Let $t=1$, $v_3(s)=\sigma\ge 1$; the valuations are $1+4\sigma$, $1+2\sigma$, $e-1$. If $1+2\sigma<e-1$, $v_3(G)$ is odd. If $1+2\sigma>e-1$, $v_3(G)=e-1$ with unit part $-\varepsilon^{\circ}$: a square exactly when $e$ is odd and $\varepsilon^{\circ}\equiv2$. If $1+2\sigma=e-1$ ($e\ge4$ even), $G=3^{e-1}h$ with $h=2as^{\circ2}-\varepsilon^{\circ}-3^{2\sigma}\delta^{\circ}s^{\circ4}\equiv 2-\varepsilon^{\circ}$, and as in Case I a square value exists exactly when $\varepsilon^{\circ}\equiv 2$. So (b) gives a point exactly when $e\ge3$ and $\varepsilon^{\circ}\equiv2$; for $e=2$ it gives none. (c) Let $s,t$ be units. Then $\rho=(s/t)^2$ runs over $1+3\Z_3$ and $G=3t^4h(\rho)$ with $h(\rho)=-\delta^{\circ}\rho^2+2a\rho-3^{e-2}\varepsilon^{\circ}$.
+
+For $e\ge3$: $h(1)\equiv 2-\delta^{\circ}$. If $\delta^{\circ}\equiv 1$, $v_3(G)=1$. If $\delta^{\circ}\equiv 2$, then $h(1)\equiv 0$ and $h'(1)=2a-2\delta^{\circ}\equiv 1$, so $h$ takes the value $3$ and $G=9t^4$. Collecting, for $e\ge3$ a point exists if and only if $\delta^{\circ}\equiv 2$ or $\varepsilon^{\circ}\equiv 2$.
+
+For $e=2$: $-\delta^{\circ}h(\rho)=y^2-K/9$ with $y=\delta^{\circ}\rho-a$, because $a^2-\delta^{\circ}\varepsilon^{\circ}=(A'^2-n)/9$. So $G$ is a square if and only if $y^2-K/9$ lies in $-3\delta^{\circ}(\Q_3^*)^2\cup\{0\}$, the elements of odd valuation with unit part $\equiv-\delta^{\circ}$; and $y$ runs over $(\delta^{\circ}-a)+3\Z_3$. Here $K/9=4N^3\,3^{b-2}M$ has unit part $\kappa\equiv 4N^3M\equiv 2M\pmod 3$. If $b=2$ (and $M\equiv1$), then $v_3(K/9)=0$, $\kappa\equiv2$, and $\delta^{\circ}\varepsilon^{\circ}=n/9\equiv 2$; for $\delta^{\circ}\equiv2$, $y\equiv1$ and $y^2-K/9\equiv 2$ is a unit; for $\delta^{\circ}\equiv1$, $y\in3\Z_3$ and $y^2-K/9\equiv1$ is a unit: no point. Let $b\ge3$. For $\delta^{\circ}\equiv 2$, $y$ is a unit and $y^2-K/9\equiv1$: no. For $\delta^{\circ}\equiv1$, $y$ runs over $3\Z_3$ and the target has unit part $\equiv2$. If $2v_3(y)<b-2$, the valuation is even. If $y=0$ or $2v_3(y)>b-2$, the valuation is $b-2$ and the unit part is $-\kappa\equiv M$: a point exactly when $b$ is odd and $M\equiv2$. If $2v_3(y)=b-2$ ($b$ even), $y^2-K/9=3^{b-2}(y^{\circ2}-\kappa')$ with $\kappa'\equiv\kappa$ a unit and $y^{\circ2}$ running over $1+3\Z_3$; for $M\equiv 2$, $\kappa'\equiv1$ and $y^{\circ2}-\kappa'$ takes the value $6$, giving odd valuation $b-1$ and unit part $2$; for $M\equiv1$ it is a unit. So for $e=2$ a point exists if and only if $b\ge3$, $\delta^{\circ}\equiv1$ and $M\equiv2\pmod 3$.
+
+The three cases together are condition (L-3).
+\end{proof}
+
+\begin{lemma}\label{lem:seven}
+Let $N\equiv 2\pmod 8$, $N\ge10$, and $\delta\equiv 7\pmod 8$. Then some odd prime $p\mid N$ has $\leg{-\delta}p=-1$.
+\end{lemma}
+
+\begin{proof}
+Write $N=2N_1$ with $N_1$ odd and $N_1>1$. Lemma~\ref{lem:J} with $a=1$ and $D=\delta\equiv 3\pmod 4$ gives $\leg{-\delta}{N_1}=-\leg 2\delta=-1$, since $\delta\equiv 7\pmod 8$. So some prime $p\mid N_1$ has $\leg{-\delta}p=-1$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:C}]
+Suppose $G$ is everywhere locally soluble. By Theorem~\ref{thm:local}, $N\equiv 2\pmod 8$. By Lemma~\ref{lem:two}, $\delta\equiv 7\pmod 8$, or $\delta\equiv3\pmod 8$ and $v_2(N-2)$ odd; Lemmas~\ref{lem:seven} and~\ref{lem:N} exclude $\delta\equiv 7$. This is (L-2). Lemmas~\ref{lem:N}, \ref{lem:N2}, \ref{lem:n} and~\ref{lem:three} give (L-N), (L-N2), (L-n) and (L-3).
+
+Conversely, assume (L-2) to (L-3). The real place is covered by Lemma~\ref{lem:good}(a), and $p=2$ by Lemma~\ref{lem:two}. An odd prime $p$ dividing $N$ (including $p=3$ when $3\mid N$) is covered by Lemma~\ref{lem:N}. Every prime $p\ge5$ dividing $N-2$ or $n$ is covered by Lemma~\ref{lem:N2} or~\ref{lem:n}; no prime $p\ge5$ divides both. If $N\equiv 2\pmod 3$ then $3\mid n$ and Lemma~\ref{lem:three} covers $p=3$; if $N\equiv1\pmod3$ then $3\nmid nN(N-2)$. All remaining odd primes are covered by Lemma~\ref{lem:good}(b).
+\end{proof}
+
+Lemma~\ref{lem:two} is the statement on the prime $2$ in Theorem~\ref{thm:C}.
+
+\begin{remark}\label{rem:overlap}
+The conditions of Theorem~\ref{thm:C} are not independent: the condition that $v_2(N-2)$ is odd follows from (L-3) and (L-N2), although it changes the verdict at the prime $2$ for some pairs $(N,\delta)$. Let $N\equiv 2\pmod 8$, $N\ge10$, $\delta\equiv3\pmod 8$, let $\beta=v_2(N-2)$ be even, and assume (L-3). Write $N-2=2^{\beta}3^{b}m$ with $\gcd(m,6)=1$. We show that the Jacobi symbol $\leg{-\delta}{m}$ is $-1$; then some prime $p\ge5$ with $v_p(N-2)$ odd has $\leg{-\delta}p=-1$, against (L-N2). Since $\gcd(N-2,n)$ divides $9$, $m$ is prime to $\delta$, and since $\delta\equiv3\pmod4$, reciprocity gives $\leg{-\delta}{q}=\leg{q}{\delta}$ for every odd $q\ge1$ prime to $\delta$. From $n=4(N-2)+9$ we have $2^{\beta+2}3^{b}m\equiv-9\pmod\delta$.
+
+Let $3\nmid\delta$. Then $\leg{-\delta}{3^bm}=\leg{3^bm}{\delta}=\leg{-1}{\delta}=-1$, and it remains to see $\leg{-\delta}{3}^b=1$. This is clear if $b$ is even or $\delta\equiv2\pmod3$. If $\delta\equiv1\pmod3$ and $b$ is odd, then (L-3) requires $e\ge2$ and $\varepsilon^{\circ}\equiv2\pmod3$; so $b\ne1$, and $b\ge3$ is impossible, because then $e=2$ and $\delta\varepsilon^{\circ}=n/9\equiv1\pmod3$.
+
+Let $\delta=3\delta^{\circ}$. Then $\delta^{\circ}\equiv1\pmod8$, $M=2^{\beta}m\equiv m\pmod3$, and the congruence modulo $\delta^{\circ}$ gives $\leg{m}{\delta^{\circ}}=\leg{3}{\delta^{\circ}}^b=\leg{\delta^{\circ}}{3}^b$. So $\leg{-\delta}{m}=\leg{m}{3}\leg{m}{\delta^{\circ}}=\leg{M}{3}\leg{\delta^{\circ}}{3}^b$. If $e=1$, then $b=1$, $\delta^{\circ}\varepsilon=n/3\equiv M\pmod3$ and $\varepsilon\equiv2\pmod 3$, so the product is $\leg{\varepsilon}{3}=-1$. If $e=2$, then (L-3) gives $\delta^{\circ}\equiv1$ and $M\equiv2\pmod 3$, so it is $-1$. If $e\ge3$, then $b=2$ and $M\equiv2\pmod 3$, so it is $-1$.
+\end{remark}
+
+\begin{proposition}\label{prop:counts}
+Exactly $18$ integers $3\le N\le 1000$ have a class $\delta$ for which $G_\delta$ is everywhere locally soluble:
+\[
+26,\ 74,\ 98,\ 162,\ 218,\ 250,\ 314,\ 386,\ 394,\ 426,\ 458,\ 586,\ 602,\ 634,\ 674,\ 746,\ 778,\ 866,
+\]
+and exactly $127$ integers $3\le N\le 8000$ do. The $109$ values between $1000$ and $8000$ are
+1058, 1130, 1146, 1178, 1306, 1466, 1514, 1538, 1578, 1658, 1754, 1762, 1898, 1922, 1946, 2010, 2018, 2050, 2186, 2218, 2266, 2274, 2362, 2402, 2434, 2474, 2538, 2594, 2666, 2714, 2826, 2906, 2978, 3098, 3130, 3194, 3242, 3338, 3386, 3458, 3466, 3554, 3586, 3594, 3626, 3714, 3746, 3802, 3914, 3946, 4042, 4058, 4106, 4122, 4226, 4378, 4410, 4538, 4618, 4634, 4706, 4730, 4738, 4778, 4954, 5002, 5066, 5090, 5146, 5178, 5258, 5346, 5354, 5386, 5402, 5498, 5706, 5794, 5834, 5858, 5866, 6146, 6186, 6218, 6410, 6434, 6506, 6586, 6626, 6714, 6746, 6778, 6794, 6826, 6938, 7034, 7202, 7226, 7242, 7434, 7466, 7554, 7586, 7642, 7714, 7778, 7818, 7866, 7994.
+\end{proposition}
+
+Among the $124$ integers $10\le N\le 1000$ with $N\equiv 2\pmod 8$ only these $18$ survive; the other conditions of Theorem~\ref{thm:C} remove the rest. Of the $18$, MacLeod found triangles for all but $98,162,426$, and for these three none exists (Proposition~\ref{prop:selmer}).
+
+\section{A locally soluble family without a parametric point}\label{sec:D}
+
+\begin{proof}[Proof of Theorem~\ref{thm:D}(a)]
+Let $N=24m^2+2$ and $\delta=3$; then $n=96m^2+9$ and $3\mid n$. (L-2): $N-2=8\cdot3m^2$, so $N\equiv 2\pmod 8$, $v_2(N-2)=3+2v_2(m)$ is odd, and $\delta\equiv 3\pmod 8$. (L-N): $N=2(1+12m^2)$, and an odd prime $p\mid 1+12m^2$ does not divide $6m$ and satisfies $-3\equiv(2m)^{-2}\pmod p$, so $\leg{-3}p=1$. (L-N2): the primes $p\ge5$ of $N-2$ divide $m$, so $v_p(N-2)=2v_p(m)$ is even, and the condition holds whether $p\equiv1$ or $2\pmod 3$. (L-n): no prime $p\ge5$ divides $\delta$. (L-3): $N\equiv 2\pmod 3$. If $3\nmid m$, then $b=1$, $e=1$ and $\varepsilon=32m^2+3\equiv 2\pmod 3$. If $3\mid m$, then $b=1+2v_3(m)\ge3$, $e=2$, $\delta^{\circ}=1$ and $M=8(m/3^{v_3(m)})^2\equiv 2\pmod 3$. For $m=1,3,4,5,6$, that is $N=26,218,386,602,866$, triangles are in MacLeod's table \cite[Table~1]{Mac05}, and for $m=13,14,15$, that is $N=4058,4706,5402$, triangles are given by Proposition~\ref{prop:tri}; for $N=4706$ it is $(97,304261,304317)$ (Table~\ref{tab:new}).
+\end{proof}
+
+For Theorem~\ref{thm:D}(b) we use the following facts on an elliptic surface $S\to\mathbb P^1$ with a section over $\mathbb C$, from \cite[Sections~4 to~6]{SS10}: the Euler number $e(S)=12\chi$ is the sum of the Euler numbers of the singular fibres, and a fibre of type $I_m$ has $m$ components and Euler number $m$; $S$ is rational if $\chi=1$ and K3 if $\chi=2$; the Picard number $\rho(S)$ is at most $h^{1,1}(S)=10\chi$; the Shioda--Tate formula $\rho(S)=2+\sum_v(m_v-1)+\operatorname{rank}E(\mathbb C(\mathbb P^1))$, with $m_v$ the number of components of the fibre at $v$ \cite[Corollary~6.13]{SS10}; and a base change of ramification index $\ell$ at a fibre of type $I_m$ gives a fibre of type $I_{\ell m}$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:D}(b)]
+The discriminant of $E_N$ is $16n^2(A^2-4n)=256N^3(N-2)(4N+1)^2$ \cite[p.~3]{Mac05}. At $N=-1/4$ we have $n=0$, $A=-3/4$, and $v^2=u^2(u-3/4)$ has a node; at $N=0$, $v^2=u(u-1)^2$; at $N=2$, $v^2=u(u+3)^2$. These fibres are multiplicative with discriminant orders $2,3,1$, so of types $I_2$, $I_3$, $I_1$. At $N=\infty$ put $N=1/T$, $u=U/T^2$, $v=V/T^3$: then $V^2=U^3+2(2-2T-T^2)U^2+(4+T)T^3U$, which at $T=0$ is $V^2=U^2(U+4)$, a node, and the discriminant, of degree $6$ in $N$, has order $12-6=6$ at $T=0$: type $I_6$. The Euler numbers add up to $2+3+1+6=12$, so the surface is rational, $\rho\le10$, and Shioda--Tate gives rank $\le 10-2-(1+2+0+5)=0$.
+
+Let $N=ck^2+b$ with $c\ne0$, a double cover of the $N$-line ramified over $N=\infty$ and $N=b$. The fibre at infinity becomes $I_{12}$, the fibre at $b$ becomes $I_{2m}$ if it was $I_m$, and every other singular fibre appears twice. For $b=2$ the fibres are $I_{12},I_2,2I_3,2I_2$; for $b=0$ they are $I_{12},I_6,2I_2,2I_1$; for $b=-1/4$ they are $I_{12},I_4,2I_3,2I_1$. In each case the Euler number is $24$, so the surface is K3, $\rho\le 20$, and $\sum(m_v-1)=18$, so the rank is $\le 20-2-18=0$. A point of infinite order of $E_N$ over $\Q(m)$ for $N=24m^2+2$ would be a section of infinite order of the case $b=2$, $c=24$; a point over $\Q(k)$ for $N=ak+b$ would be one of the rational surface itself.
+\end{proof}
+
+If the ramification point $b$ is a smooth fibre, the same count gives $\sum(m_v-1)=17$ and only the bound $1$.
+
+\section{Triangles and ranks}\label{sec:tri}
+
+\begin{proposition}\label{prop:tri}
+For each of the $60$ values of $N$ listed in Table~\ref{tab:new} and in its caption there is a triangle with integer sides and $R/r=N$. Each of these triangles has class $d=-D$ with $D\equiv 3\pmod 8$ as Theorem~\ref{thm:A} requires, and $v_2(N-2)$ odd as Theorem~\ref{thm:B} requires.
+\end{proposition}
+
+For $37$ of the $60$ values the triangles were found by searching primitive points with $1\le s,t\le 5000$ on the quartics of all everywhere locally soluble classes for $N\le 8000$. The search is bounded, so it says nothing about the other $90$ values of Proposition~\ref{prop:counts}; for instance MacLeod's triangle for $N=778$ \cite[Table~1]{Mac05} is not found within this bound. The triangles for the other $23$ values, $N=1578$, $1658$, $2186$, $2594$, $2826$, $2978$, $3386$, $3554$, $3746$, $3914$, $4058$, $4378$, $4538$, $4730$, $5002$, $5258$, $5346$, $5386$, $5402$, $5858$, $7202$, $7226$, $7586$, come from rational points of $E_N$ with $u<0$ returned by the function \texttt{ellrank} of PARI/GP \cite{PARI}, which the search with $s,t\le 5000$ does not reach.
+
+\begin{table}[p]
+\centering\footnotesize
+\begin{tabular}{rrrrr}
+$N$ & $a$ & $b$ & $c$ & $D$\\\hline
+1130 & 3117625 & 59969891 & 63059481 & 11\\
+1146 & 4925005825 & 5181583104423 & 5182988060803 & 35\\
+1306 & 3189525 & 466814681 & 469818919 & 11\\
+1514 & 86875 & 895531 & 982081 & 3\\
+1578 & \multicolumn{3}{c}{$\ast$} & 59\\
+1658 & 13753285451431 & 16879940091241 & 30623984691075 & 67\\
+1762 & 3702395 & 51861827 & 55548423 & 19\\
+2010 & 20661095 & 56497149 & 77139043 & 11\\
+2018 & 229 & 444925 & 444969 & 3\\
+2186 & 18957319851421 & 1273883775662979 & 1292543077290299 & 2915\\
+2266 & 1400491063 & 1479778443 & 2879633825 & 35\\
+2434 & 48391153569 & 893219810761 & 941417166385 & 91\\
+2594 & 90834645888241 & 6725933533813525 & 6815444714924209 & 3459\\
+2666 & 103939 & 23480019 & 23579437 & 3\\
+2826 & \multicolumn{3}{c}{$\ast$} & 35\\
+2978 & 396508962213 & 12470869175125 & 12865211990537 & 11\\
+3098 & 5843125 & 3363266047 & 3368537497 & 3\\
+3386 & 972635074103537 & 143948240699310927 & 144899236636007291 & 43\\
+3554 & \multicolumn{3}{c}{$\ast$} & 4739\\
+3586 & 463905 & 1493569 & 1957201 & 19\\
+3746 & \multicolumn{3}{c}{$\ast$} & 555\\
+3914 & \multicolumn{3}{c}{$\ast$} & 5219\\
+4058 & \multicolumn{3}{c}{$\ast$} & 5411\\
+4106 & 26689 & 1503667 & 1530169 & 3\\
+4122 & 269075 & 2161701 & 2430481 & 11\\
+4378 & \multicolumn{3}{c}{$\ast$} & 211\\
+4538 & 3845912625781027 & 17256290383703725 & 21099877350462673 & 6051\\
+4618 & 535 & 1682959 & 1683261 & 91\\
+4706 & 97 & 304261 & 304317 & 3\\
+4730 & 26619253925 & 105053462419 & 131658794361 & 371\\
+4738 & 89721137 & 6604682313 & 6693694225 & 11\\
+5002 & \multicolumn{3}{c}{$\ast$} & 187\\
+5066 & 11487051147 & 7606077693277 & 7616786593925 & 35\\
+5258 & 199635681205 & 342826685437 & 542410776523 & 19\\
+5346 & 84893892039 & 6822774569951 & 6907019955435 & 611\\
+5386 & \multicolumn{3}{c}{$\ast$} & 139\\
+5402 & 126651047299 & 379278467526829 & 379363000047769 & 3\\
+5794 & 13399105 & 668966549 & 682306641 & 11\\
+5858 & \multicolumn{3}{c}{$\ast$} & 107\\
+5866 & 19359 & 718585 & 737881 & 19\\
+7202 & \multicolumn{3}{c}{$\ast$} & 1067\\
+7226 & 760135143723707931897 & 1114306444442385422267 & 1874311877336156690383 & 9635\\
+7554 & 186026633111 & 2064773402055 & 2250650999279 & 11\\
+7586 & 14715035604932672919 & 39937004488271969831 & 54648437562681867139 & 35\\
+7714 & 31148005 & 69079041 & 100220549 & 59\\
+7994 & 10148917 & 15722099575 & 15731211547 & 3\\
+\end{tabular}
+\caption{Triangles with sides $a,b,c$ and $R/r=N$ for $1000<N\le 8000$; $-D$ is the squarefree part of $-(xy+yz+zx)$. For the rows marked $\ast$ the sides have $24$ to $39$ digits and are given in the supplementary file \texttt{data/triangles\_ellrank.txt}. The search also finds triangles for the $14$ values $N=26$, $74$, $218$, $250$, $314$, $386$, $394$, $458$, $586$, $602$, $634$, $674$, $746$, $866$ of MacLeod's table, in several cases different from his.}\label{tab:new}
+\end{table}
+
+The descent maps make the ranks accessible. Let $E'_N:\ V^2=U^3-2AU^2+(A^2-4n)U$ be the curve $2$-isogenous to $E_N$, with $A^2-4n=16N^3(N-2)$. Let $\alpha:E_N(\Q)\to\Q^*/\Q^{*2}$ send $(u,v)$ with $u\ne0$ to the class of $u$, $O$ to $1$ and $(0,0)$ to the class of $n$, and define $\alpha'$ on $E'_N(\Q)$ in the same way. By Tate's formula, $2^{\operatorname{rank}E_N(\Q)+2}=\#\operatorname{im}\alpha\cdot\#\operatorname{im}\alpha'$ \cite[(1)]{Lem99}, and a class $d$ lies in $\operatorname{im}\alpha$ if and only if the quartic \eqref{eq:Fd} has a rational point, and in $\operatorname{im}\alpha'$ if and only if $W^2=d s^4-2As^2t^2+((A^2-4n)/d)t^4$ has one \cite[Section~1]{Lem99}. The Selmer groups $\mathrm{Sel}$ and $\mathrm{Sel}'$ are the sets of classes whose quartic is everywhere locally soluble; they contain the images, so $\operatorname{rank}E_N(\Q)\le\log_2(\#\mathrm{Sel}\cdot\#\mathrm{Sel}')-2$.
+
+\begin{proposition}\label{prop:218}
+$E_{218}$ has rank at least $2$.
+\end{proposition}
+
+\begin{proof}
+Here $n=873=9\cdot97$ and $A^2-4n=16\cdot218^3\cdot216$, whose squarefree part is $327=3\cdot109$. The triangle $(763,12493,13225)$ gives by Lemma~\ref{lem:point} the point with $u=-2883/169$, of class $-3$. On $E'_{218}$, $(s,t)=(252,1)$ satisfies $3s^4-2As^2t^2+((A^2-4n)/3)t^4=744^2$, which gives a point of class $3$. So $\operatorname{im}\alpha\supseteq\{1,97,-3,-291\}$ and $\operatorname{im}\alpha'\supseteq\{1,327,3,109\}$, and $2^{\operatorname{rank}E_{218}(\Q)+2}\ge16$.
+\end{proof}
+
+\begin{proposition}\label{prop:selmer}
+For $N=98,162,426$ the group $E_N(\Q)$ has rank $0$, and no triangle has $R/r=N$, although these $N$ satisfy the conditions of Theorem~\ref{thm:C}. Consequently, for $3\le N\le 1000$ a triangle with $R/r=N$ exists if and only if $N$ is one of the $15$ values $26$, $74$, $218$, $250$, $314$, $386$, $394$, $458$, $586$, $602$, $634$, $674$, $746$, $778$, $866$ of \cite[Table~1]{Mac05}.
+\end{proposition}
+
+\begin{proof}
+For these $N$ the Selmer groups of the two isogenies are
+\begin{center}\small
+\begin{tabular}{rll}
+$N$ & $\mathrm{Sel}$ & $\mathrm{Sel}'$\\\hline
+$98$ & $\{1,393,-3,-131\}$ & $\{1,3,7,21\}$\\
+$162$ & $\{1,649,-11,-59\}$ & $\{1,3,5,15\}$\\
+$426$ & $\{1,1705,-11,-155\}$ & $\{1,71,159,11289\}$
+\end{tabular}
+\end{center}
+so $\operatorname{rank}E_N(\Q)\le2$, and none of the six quartics of the classes $d=-3$, $d'=7$ ($N=98$), $d=-11$, $d'=3$ ($N=162$), $d=-11$, $d'=71$ ($N=426$) has a primitive solution with $1\le s,t\le 10^5$. The $2$-descent with the Cassels pairing, in the implementation \texttt{ellrank} of PARI/GP \cite{PARI}, gives the upper bound $0$ for the rank in all three cases: the $2$-Selmer group has rank $3$, of which $1$ comes from the torsion point $(0,0)$ and $2$ from classes on which the pairing is nondegenerate. A second computation confirms this. The curve $E_N$ has root number $+1$, and $L(E_N,1)=1.9573\ldots$, $2.5636\ldots$, $1.6783\ldots$ for $N=98,162,426$; since $L(E_N,1)\neq0$, the group $E_N(\Q)$ is finite by the theorems of Gross--Zagier and Kolyvagin \cite[Section~IV.10]{Mil06}. So $E_N(\Q)$ is its torsion subgroup, which consists of $O$, $(0,0)$, $(1,\pm2N)$ and $(n,\pm2Nn)$ \cite[Section~2]{Mac05}. None of these points has $u<0$, while a triangle gives a point with $u<0$ (Lemma~\ref{lem:point}).
+
+For the last statement, a triangle with $R/r=N$ gives a class $\delta$ whose quartic has a rational point (Lemmas~\ref{lem:point} and~\ref{lem:descent}), so $N$ is one of the $18$ values of Proposition~\ref{prop:counts}. Three of them are excluded above, and the other $15$ have triangles in \cite[Table~1]{Mac05}.
+\end{proof}
+
+\begin{remark}\label{rem:rank0}
+The same two computations give rank $0$, and so no triangle, for $21$ further values of Proposition~\ref{prop:counts}: $N=1058$, $1178$, $1922$, $1946$, $2050$, $2218$, $2538$, $2714$, $3130$, $3194$, $3802$, $4410$, $5146$, $5178$, $5706$, $6410$, $6586$, $6778$, $7434$, $7642$, $7866$. So of the $127$ values $N\le 8000$ of Proposition~\ref{prop:counts}, $61$ have a triangle ($N=778$ and the $60$ values of Proposition~\ref{prop:tri}), $31$ have none (these $24$ and the $7$ of Proposition~\ref{prop:comp}), and $35$ are not decided here.
+\end{remark}
+
+\begin{proposition}\label{prop:comp}
+For $N=2274$, $3458$, $3626$, $3714$, $4042$, $6794$, $7242$ no triangle with integer sides has $R/r=N$, although these $N$ satisfy the conditions of Theorem~\ref{thm:C}. The group $E_N(\Q)$ has rank $2$ for $N=6794$ and rank $1$ for the other six values, and every rational point of $E_N$ other than $O$ has $u\ge0$.
+\end{proposition}
+
+\begin{proof}
+Since $A'>0$, $n>0$ and $A'^2-n=K=4N^3(N-2)>0$, the polynomial $u^2+2A'u+n$ has two distinct roots $e_1<e_2$, both negative, as their sum $-2A'$ is negative and their product $n$ is positive. So $E_N(\mathbb R)$ has two components: the bounded one, formed by the points with $e_1\le u\le e_2$, and the one that contains $O$, formed by the points with $u\ge0$. The quotient of $E_N(\mathbb R)$ by the component of $O$ has order $2$, so the map $c:E_N(\Q)\to\Z/2\Z$ that is $1$ exactly on the bounded component is a homomorphism, and it vanishes on $2E_N(\Q)$. As in the proof of Proposition~\ref{prop:selmer}, the torsion subgroup of $E_N(\Q)$ consists of $O$, $T_0=(0,0)$, $(1,\pm2N)$ and $(n,\pm2Nn)$; it is cyclic of order $6$, all its points have $u\ge0$, and $T_0\notin 2E_N(\Q)$, since a point $Q$ with $2Q=T_0$ would be a torsion point of order $4$. Hence $E_N(\Q)/2E_N(\Q)$ has dimension $r+1$ over $\mathbb F_2$, where $r=\operatorname{rank}E_N(\Q)$.
+
+The $2$-descent with the Cassels pairing, in the implementation \texttt{ellrank} of PARI/GP \cite{PARI}, gives the upper bound $1$ for the rank, and $2$ for $N=6794$. The following rational points of $E_N$, found with \texttt{ellrank}, have the coordinates $u$, all positive:
+\begin{center}\small
+\begin{tabular}{rl@{\qquad}rl}
+$N$ & $u$ & $N$ & $u$\\\hline
+$2274$ & $(20575711/184620934)^2$ & $4042$ & $(6876665861/594821423)^2$\\
+$3458$ & $(3/187)^2$ & $6794$ & $(1/259)^2$ and $(242657/4064203)^2$\\
+$3626$ & $(113/24718)^2$ & $7242$ & $(1/254)^2$\\
+$3714$ & $(2/67)^2$ & &
+\end{tabular}
+\end{center}
+Let $P$ be the point for $N\ne6794$, and $P_1,P_2$ the two points for $N=6794$. For every torsion point $T$, none of the points $P+T$, respectively $P_1+T$, $P_2+T$, $P_1+P_2+T$, lies in $2E_N(\Q)$, as the function \texttt{ellisdivisible} of PARI/GP shows. So the classes of $P$ and $T_0$, respectively of $P_1$, $P_2$ and $T_0$, are linearly independent in $E_N(\Q)/2E_N(\Q)$: a relation would put one of these points, or $T_0$, in $2E_N(\Q)$. As the dimension is $r+1$ and $r$ is at most the upper bound, $r$ equals that bound and these classes form a basis. The homomorphism $c$ factors through $E_N(\Q)/2E_N(\Q)$ and vanishes on the basis, because the points of the basis have $u\ge0$; so $c=0$, and every rational point of $E_N$ other than $O$ has $u\ge0$. A triangle with $R/r=N$ would give a rational point with $u<0$ (Lemma~\ref{lem:point}), so none exists. The values $N$ are in the list of Proposition~\ref{prop:counts}.
+\end{proof}
+
+\section{Two neighbouring ratios}\label{sec:neighbours}
+
+\begin{proposition}\label{prop:ex}
+Let $r_e$ be the radius of an excircle of a triangle with integer sides. The integer values of $R/r_e$ satisfy no congruence modulo $16$, $3$ or $5$: the triangles of \cite[Table~1]{HHZ}, which have values $1\le N\le50$, together with the triangles with sides $(5445,5041,448)$, $(3025,3072,63)$ and $(7921,8000,99)$, for which $R/r_e=60$, $108$ and $220$ for the excircle touching the third side, attain every residue class modulo $16$, $3$ and $5$.
+\end{proposition}
+
+By \cite[equation~(3)]{HHZ}, $R/r_e=2fgh/\bigl((f+g+h)(f-g-h)(g-h-f)\bigr)$ for the excircle touching the side $h$ from outside, which gives the three values directly. The values of $N$ in the table of \cite{HHZ} lie in every class modulo $16$ except $12$, and the three triangles above are in that class.
+
+MacLeod also considered triangles with $R/r=2+1/M$ for a positive integer $M$ \cite[Section~4]{Mac05}.
+
+\begin{proposition}\label{prop:M}
+Every residue class of $M$ modulo $16$, modulo $3$ and modulo $5$ contains an $M$ for which a triangle with integer sides has $R/r=2+1/M$. Table~\ref{tab:M} gives one for each class modulo $16$; these also cover all classes modulo $3$ and $5$.
+\end{proposition}
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{rrl@{\qquad}rrl}
+$M\bmod 16$ & $M$ & $(x,y,z)$ & $M\bmod 16$ & $M$ & $(x,y,z)$\\\hline
+0 & 16 & $(4,5,6)$ & 8 & 24 & $(3,3,4)$\\
+1 & 49 & $(39,42,49)$ & 9 & 9 & $(7,9,12)$\\
+2 & 2 & $(1,2,3)$ & 10 & 10 & $(3,4,5)$\\
+3 & 3 & $(2,3,5)$ & 11 & 27 & $(27,28,36)$\\
+4 & 4 & $(1,1,2)$ & 12 & 12 & $(2,3,3)$\\
+5 & 5 & $(5,6,10)$ & 13 & 45 & $(40,45,51)$\\
+6 & 22 & $(10,11,14)$ & 14 & 14 & $(14,15,21)$\\
+7 & 247 & $(38,39,42)$ & 15 & 175 & $(49,50,55)$\\
+\end{tabular}
+\caption{Values $M$ with $(x+y)(y+z)(z+x)/(4xyz)=2+1/M$; the triangle has sides $(y+z)/2$, $(z+x)/2$, $(x+y)/2$.}\label{tab:M}
+\end{table}
+
+\section{The computations}\label{sec:comp}
+
+The computed statements are Propositions~\ref{prop:sharp}, \ref{prop:counts}, \ref{prop:tri}, \ref{prop:selmer}, \ref{prop:comp}, \ref{prop:ex} and~\ref{prop:M}, and Remark~\ref{rem:rank0}; the arithmetic in the proof of Proposition~\ref{prop:218} is a direct check. All computations use exact integer and rational arithmetic, except the series for $L(E,1)$ described below, which is summed in floating point with $60$ digits and with bounds for the tail and for the rounding error. The function \texttt{ellrank} takes and returns exact data here; its internal arithmetic is that of PARI/GP.
+
+Local solubility of a quartic $W^2=as^4+bs^2t^2+ct^4$ at a prime $p$ is decided on the primitive pairs $(s,1)$, $s\in\Z_p$, and $(1,pt')$, $t'\in\Z_p$, by recursive subdivision of $p$-adic discs of the free variable: on each disc the quartic is expanded around the centre, and the disc is decided when the valuation and the square class of the values are constant on it, or when the value at the centre is $0$; otherwise it is split into $p$ smaller discs. The procedure reports a case it cannot decide within a fixed depth; no such case occurred. Everywhere local solubility of $G_\delta$ is decided at $2$, at the primes dividing $nN(N-2)$ and at the real place; Lemma~\ref{lem:good} covers the other primes. This gives Proposition~\ref{prop:counts} and the Selmer groups of Proposition~\ref{prop:selmer}, where $\mathrm{Sel}'$ is decided in the same way at the primes dividing $2n(A^2-4n)$ and at the real place.
+
+For Proposition~\ref{prop:tri}, for each $N\le 8000$ of Proposition~\ref{prop:counts}, each everywhere locally soluble class $\delta$, and each primitive pair $1\le s,t\le 5000$, the value $G_\delta(s,t)$ is tested for being a square; each solution gives a point of $E_N$ with $u<0$, from which $(x,y,z)$, and so the triangle, is recovered through Lemma~\ref{lem:point}. Every triangle is then verified directly by $2abc=N(b+c-a)(c+a-b)(a+b-c)$. The searches of Proposition~\ref{prop:selmer} test all primitive pairs with $1\le s,t\le10^5$. The ranks of Proposition~\ref{prop:selmer} and Remark~\ref{rem:rank0} are computed with PARI/GP \cite{PARI} in two ways: by the function \texttt{ellrank}, and from the series $L(E,1)=2\sum_{m\ge1}a_m m^{-1}e^{-2\pi m/\sqrt{C}}$ for a curve of conductor $C$ and root number $+1$, truncated where the bound $|a_m|\le 2m$ makes the tail smaller than $10^{-12}$. For the $23$ values of Proposition~\ref{prop:tri} not reached by the search, each point with $u<0$ returned by \texttt{ellrank}, for some $N$ with a higher effort parameter, gives $(x,y,z)$ by inverting Lemma~\ref{lem:point}, and the triangle is verified by the same identity. For Proposition~\ref{prop:comp}, whether a point lies in $2E_N(\Q)$ is decided by the function \texttt{ellisdivisible} of PARI/GP. The representatives of Propositions~\ref{prop:sharp} and~\ref{prop:M} come from enumerations of triples $x\le y\le z$ and from the points of $E_N$; each is verified from its defining equation, as are the excircle triangles and the rows of \cite[Table~1]{HHZ}.
+
+\paragraph{Verification.} Each computed proposition was obtained, or verified, by at least two separately written programs with equal results, except that Proposition~\ref{prop:comp}, and the classes $D$ of the $23$ triangles found with \texttt{ellrank}, rest on one program each. The local tests were compared with an exhaustive search over integer boxes for small $N$. The criterion of Theorem~\ref{thm:C} agrees with the direct local decision for all $109498$ pairs $(N,\delta)$ with $3\le N\le 20000$, prime by prime and globally. A second program confirms this agreement for $N\le 8000$. The proof of Theorem~\ref{thm:local} was checked case by case against the local decision at the prime it names for all $N\le 3000$, and Lemmas~\ref{lem:Ta} and~\ref{lem:Tb} also follow from an exhaustive table of residues modulo $256$. Theorem~\ref{thm:B} was checked in the same way for $n\le 6000$, and Theorem~\ref{thm:D}(a) for $m\le 2000$. All triangles of \cite[Table~1]{Mac05} and of Table~\ref{tab:new} satisfy Theorems~\ref{thm:A} and~\ref{thm:B}.
+
+\paragraph{Formalization.} The following is proved in Lean~4 \cite{Lean} with Mathlib \cite{Mathlib}, with no unproved hypothesis and only the standard axioms \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. Lemmas~\ref{lem:point} and~\ref{lem:descent}, Lemmas~\ref{lem:Ta}, \ref{lem:Tb} and~\ref{lem:P}, stated over the fields $\Q_p$, Lemma~\ref{lem:J} and Theorem~\ref{thm:local} are formalized. Theorem~\ref{thm:A} is \texttt{theorem\_B}: if positive integers $a,b,c$ satisfy the strict triangle inequalities and $2abc=N(b+c-a)(c+a-b)(a+b-c)$, then $N\equiv2\pmod 8$, with the statements on the class $d$, the divisor $D$ and the prime factor. Theorem~\ref{thm:B} is \texttt{v2\_odd} for $N$ and \texttt{v2\_odd\_sum} for $n$. The $60$ triangles of Proposition~\ref{prop:tri} are \texttt{triangles\_table}. The formal proofs of Lemma~\ref{lem:Tb} and of the last step of Theorem~\ref{thm:B} differ from the ones given here: the first computes modulo $256$, the second uses an induction. It is also proved that $\bigl(abc/(4\Delta)\bigr)/(\Delta/\sigma)=N$ is equivalent to $2abc=N(b+c-a)(c+a-b)(a+b-c)$, with $\sigma=(a+b+c)/2$ and $\Delta$ given by Heron's formula; the circles themselves, and so the formulas for $R$, $r$ and the area, are not formalized. Not formalized either are Lemma~\ref{lem:S}, Proposition~\ref{prop:sharp}, Lemma~\ref{lem:two} as an equivalence, Theorems~\ref{thm:C} and~\ref{thm:D}, Proposition~\ref{prop:counts}, Propositions~\ref{prop:218}, \ref{prop:selmer} and~\ref{prop:comp}, and Section~\ref{sec:neighbours}.
+
+\section{Open questions}\label{sec:open}
+
+\begin{enumerate}
+\item For which of the $35$ undecided values $N\le 8000$ of Remark~\ref{rem:rank0} does a triangle exist? For $N=98,162,426$ the descent quartics have points over every completion of $\Q$ and none over $\Q$; how often does this happen among the $N$ that satisfy Theorem~\ref{thm:C}?
+\item Are there infinitely many $N$ for which a triangle with $R/r=N$ exists? Theorem~\ref{thm:D} gives infinitely many $N$ without a local obstruction, but no parametric point of infinite order along $N=24m^2+2$.
+\item Is Proposition~\ref{prop:sharp} true modulo every power of $2$: does every residue class modulo $2^k$ that is not excluded by \cite[Theorem~1.1]{Tho21} and Theorem~\ref{thm:B} contain a represented $n$?
+\item How many $N\le X$ satisfy the conditions of Theorem~\ref{thm:C}?
+\end{enumerate}
+
+\section*{Acknowledgements}
+Bal\'azs Pej\'o was supported by the J\'anos Bolyai Research Scholarship of the Hungarian Academy of Sciences (BO/00148/26).
+
+\section*{Declaration of generative AI use}
+Bal\'azs Pej\'o, working with Claude Opus, found the results of this paper. Claude Opus wrote the arguments, the programs and the text, and Claude Fable and Claude Mythos checked them. The author takes full responsibility for the content of the published article.
+
+\section*{Data availability statement}
+The supplementary material contains, by statement: the triangles of Table~\ref{tab:new} and of Theorem~\ref{thm:D}(a) and the triples of Tables~\ref{tab:classes} and~\ref{tab:M}, with the programs that find and verify them; the programs that decide local solubility, with their tests against an exhaustive search, and print the list of $127$ values of Proposition~\ref{prop:counts} and the Selmer groups of Proposition~\ref{prop:selmer}; the point searches of Propositions~\ref{prop:tri}, \ref{prop:218} and~\ref{prop:selmer}; the triangles of Proposition~\ref{prop:tri} that come from points returned by \texttt{ellrank}, in \texttt{data/triangles\_ellrank.txt}, with the PARI/GP script \texttt{triangles\_from\_points.gp} that finds them; the PARI/GP scripts for the ranks of Proposition~\ref{prop:selmer} and Remark~\ref{rem:rank0}, and the PARI/GP script \texttt{no\_triangle\_component.gp} for Proposition~\ref{prop:comp}; the programs that compare Theorem~\ref{thm:C}, Theorem~\ref{thm:local} and Theorem~\ref{thm:B} with the direct local decision, with the controls that must fail; the programs that check Theorem~\ref{thm:D}(a) for $m\le2000$, the fibre and rank counts of Theorem~\ref{thm:D}(b) and Remark~\ref{rem:overlap}; the programs and triangles of Section~\ref{sec:neighbours}; and the Lean~4 formalization described in Section~\ref{sec:comp}. For each triangle, each triple of the tables and the point of Proposition~\ref{prop:218}, a separate routine that reads only the object checks its defining equation in exact arithmetic.
+
+{\small\begin{thebibliography}{99}
+\bibitem{Bea82} A. Beauville, Les familles stables de courbes elliptiques sur $P^1$ admettant quatre fibres singuli\`eres, \emph{C. R. Acad. Sci. Paris S\'er. I Math.} \textbf{294} (1982), 657--660.
+\bibitem{BGN93} A. Bremner, R. K. Guy and R. J. Nowakowski, Which integers are representable as the product of the sum of three integers with the sum of their reciprocals?, \emph{Math. Comp.} \textbf{61} (1993), 117--130.
+\bibitem{BM14} A. Bremner and A. Macleod, An unusual cubic representation problem, \emph{Ann. Math. Inform.} \textbf{43} (2014), 29--41.
+\bibitem{Gang26} P. Gang, A. Agadi, B. Bu, A. Veluri, J. Wang, J. Barreto, J. L. M. Wang and A. Chouthaiwale, Triples with equal sum and equal reciprocal sum, preprint (2026), Zenodo, \url{https://doi.org/10.5281/zenodo.23741066}.
+\bibitem{Goe12} J. F. Goehl, Jr., More integer triangles with $R/r=N$, \emph{Forum Geom.} \textbf{12} (2012), 27--28.
+\bibitem{HHZ} L. Halbeisen, N. Hungerb\"uhler and A. Shamsi Zargar, Integer triangles with a rational ratio of circumcircle radius to excircle radius, \emph{Indag. Math.} (2026), \url{https://doi.org/10.1016/j.indag.2026.09.007}; arXiv:2512.15237.
+\bibitem{Lem99} F. Lemmermeyer, On Tate--Shafarevich groups of some elliptic curves, in: \emph{Algebraic Number Theory and Diophantine Analysis} (Graz, 1998), de Gruyter, 2000, 277--291; arXiv:math/9903208.
+\bibitem{Lean} L. de Moura and S. Ullrich, The Lean 4 theorem prover and programming language, in: \emph{Automated Deduction -- CADE 28}, Lecture Notes in Computer Science, Springer, 2021, 625--635. \url{https://doi.org/10.1007/978-3-030-79876-5_37}.
+\bibitem{Mac05} A. J. MacLeod, Integer triangles with $R/r=N$, preprint (2005), arXiv:math/0502475.
+\bibitem{Mac10} A. J. MacLeod, Integer triangles with $R/r=N$, \emph{Forum Geom.} \textbf{10} (2010), 149--155.
+\bibitem{Mac16} A. J. MacLeod, Elliptic curves in recreational number theory, preprint (2016), arXiv:1610.03430.
+\bibitem{Mathlib} The mathlib Community, The Lean mathematical library, in: \emph{Proceedings of the 9th ACM SIGPLAN International Conference on Certified Programs and Proofs}, ACM, 2020, 367--381. \url{https://doi.org/10.1145/3372885.3373824}.
+\bibitem{Mil06} J. S. Milne, \emph{Elliptic Curves}, BookSurge Publishing, 2006.
+\bibitem{PARI} The PARI~Group, PARI/GP version \texttt{2.17.3}, Univ. Bordeaux, 2025, available from \url{http://pari.math.u-bordeaux.fr/}.
+\bibitem{Sch04} M. Sch\"utt, New examples of modular rigid Calabi--Yau threefolds, \emph{Collect. Math.} \textbf{55} (2004), 219--228; arXiv:math/0311106.
+\bibitem{SS10} M. Sch\"utt and T. Shioda, Elliptic surfaces, preprint (2010), arXiv:0907.0298.
+\bibitem{TT22} N. D. Tan and N. X. Tho, Notes on Melvyn Knight's problem, \emph{Proc. Rom. Acad. Ser. A Math. Phys. Tech. Sci. Inf. Sci.} \textbf{23}(3) (2022), 221--229.
+\bibitem{Tho21} N. X. Tho, What positive integers $n$ can be presented in the form $n=(x+y+z)(1/x+1/y+1/z)$?, \emph{Ann. Math. Inform.} \textbf{54} (2021), 141--146.
+\end{thebibliography}}
+
+\end{document}
