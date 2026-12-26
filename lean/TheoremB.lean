@@ -1,6 +1,6 @@
 import Mathlib
 
-/-! Lemmas 2.2 to 3.5, Theorem 3.6, Theorems A and B: if a triangle with integer sides has R/r = N an integer, then
+/-! Lemmas 2.2, 2.3, 3.1, 3.3, 3.4 and 3.5, Theorem 3.6, Theorems A and B: if a triangle with integer sides has R/r = N an integer, then
 N = 2 (mod 8), and for N >= 3 the 2-adic valuation of N - 2 is odd. -/
 
 namespace HC07
