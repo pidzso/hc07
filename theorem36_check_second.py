@@ -1,9 +1,9 @@
-"""Second program for the statements of Section 3 (Theorem 3.6), written separately from theorem36_check.py.
+"""Second program for the statements of Section 3 (Theorem 3.7), written separately from theorem36_check.py.
 Run: python theorem36_check_second.py [NMAX]   (default 1000)
 Exact arithmetic throughout (sympy for the identity, integers elsewhere).
-Sections: L2 (identity of Lemma 2.2); J (formula of Lemma 3.5, always for N <= 3000); TAB (2-adic tables mod 16 for
-Lemma 3.1 and mod 256 for Lemma 3.3); P (Lemma 3.4, odd p dividing N); THA (Theorem 3.6: an obstruction at 2 or at an
-odd p dividing N, and at the prime the proof names); SURV (N = 2 mod 8 with an everywhere locally soluble d).
+Sections: L2 (identity of Lemma 2.2); J (formula for the Jacobi symbol of lean/README.md, always for N <= 3000); TAB (2-adic tables mod 16 for
+Lemma 3.1 and mod 256 for Lemma 3.3 and N = 6 mod 8); P (Lemma 3.5, odd p dividing N); THA (Theorem 3.7: an obstruction at 2 or at an
+odd p dividing N, and at the place the case analysis of the formal proof names); SURV (N = 2 mod 8 with an everywhere locally soluble d).
 Each section has a control that must succeed.
 """
 import sys
@@ -142,7 +142,7 @@ say("TAB Lemma 3.1 mod 16 (every N mod 16, d = 3 mod 4): solutions", len(h))
 if h:
     fail("Lemma 3.1 mod 16", h[:5])
 h = table(8, [n for n in range(256) if n % 8 in (0, 4, 6)], lambda d: d % 8 == 5)
-say("TAB Lemma 3.3 mod 256 (N = 0,4,6 mod 8, d = 5 mod 8): solutions", len(h))
+say("TAB Lemma 3.3 mod 256 (N = 0,4 mod 8, and N = 6 mod 8 of Proposition 3.4, d = 5 mod 8): solutions", len(h))
 if h:
     fail("Lemma 3.3 mod 256", h[:5])
 # is mod 128 already enough? (information only)
@@ -178,7 +178,7 @@ for N in range(1, NMAX + 1):
 
     for D in divs:
         d = -D
-        # Lemma 3.4 (and control)
+        # Lemma 3.5 (and control)
         for p in oddp:
             js = jacobi(d, p)
             r = sol(d, p)

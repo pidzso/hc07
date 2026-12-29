@@ -1,4 +1,4 @@
-# Second program for Remark 5.7, written separately from remark57_check.py: for
+# Second program for Remark 5.6, written separately from remark57_check.py: for
 # N = 2 mod 8, N >= 10, delta = 3 mod 8 squarefree positive divisor of n = 4N+1,
 # v_2(N-2) even, (L-3) holds  ==>  (L-N2) fails.
 # Run: python remark57_check_second.py [NMAX]
@@ -75,7 +75,7 @@ def run(NMAX, beta_parity, use_L3):
 
 lines = []
 c, x, f = run(NMAX, 0, True)
-lines.append(f"Remark 5.7: N=2 mod 8, 10<=N<={NMAX}, beta even, delta=3 mod 8, (L-3) true: cases={c}, (L-N2) holds in {x} (first {f})")
+lines.append(f"Remark 5.6: N=2 mod 8, 10<=N<={NMAX}, beta even, delta=3 mod 8, (L-3) true: cases={c}, (L-N2) holds in {x} (first {f})")
 c, x, f = run(NMAX, 0, False)
 lines.append(f"control A (drop (L-3)): cases={c}, (L-N2) holds in {x} (first {f}) -- must be >0 to show (L-3) is needed and the test can fail")
 c, x, f = run(NMAX, 1, True)

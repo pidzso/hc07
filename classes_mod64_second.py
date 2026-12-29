@@ -1,4 +1,4 @@
-# Second program for Proposition 4.2: verifies the triples as data and lists the allowed classes that they attain.
+# Second program for Proposition 4.1: verifies the triples as data and lists the allowed classes that they attain.
 # Run: python classes_mod64_second.py                          (the data files and MacLeod's Table 1)
 #      python classes_mod64_second.py data/table1.txt          (the triples of Table 1 of the paper only)
 #      python classes_mod64_second.py data/table1.txt perturb  (control: z replaced by z + 1 in every triple)

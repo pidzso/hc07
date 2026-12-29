@@ -1,4 +1,4 @@
-# Remark 5.7: for N = 2 mod 8, 10 <= N <= 40000, v2(N-2) even, delta = 3 mod 8 and (L-3), the Jacobi symbol
+# Remark 5.6: for N = 2 mod 8, 10 <= N <= 40000, v2(N-2) even, delta = 3 mod 8 and (L-3), the Jacobi symbol
 # (-delta / part of N-2 prime to 6) must be -1.  Run: python remark57_check.py
 # Control: python remark57_check.py odd   takes v2(N-2) odd instead; exceptions must then appear.
 import sys

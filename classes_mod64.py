@@ -1,4 +1,4 @@
-"""Residue classes of n = (x+y+z)(1/x+1/y+1/z), positive integers x, y, z, that are attained (Proposition 4.2).
+"""Residue classes of n = (x+y+z)(1/x+1/y+1/z), positive integers x, y, z, that are attained (Proposition 4.1).
 Sources of explicit triples: data/triples_1600.txt and data/triples_39_mod_64.txt (written by represent_search.py),
 MacLeod's Table 1 (arXiv math/0502475,
 triangle sides f, g, h; converted to x = g+h-f, y = h+f-g, z = f+g-h), n = 9 from (1,1,1).

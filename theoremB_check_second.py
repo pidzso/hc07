@@ -224,7 +224,7 @@ def checkA():
             if 2 in bad:
                 fails.append(("beta odd branch killed at 2", N, delta, bad))
             continue
-        # remaining: Lemma 3.4 at a prime of N1 with (-delta/p) = -1
+        # remaining: Lemma 3.5 at a prime of N1 with (-delta/p) = -1
         ps = [p for p in primefactors(N1) if legendre(-delta, p) == -1]
         stats["odd p"] += 1
         if not ps or not any(p in bad for p in ps):

@@ -1,4 +1,4 @@
-"""Checks the case analysis behind Theorem B (Theorem 3.6 and Lemma 4.1), and the classes with 4 | n of Tho's theorem,
+"""Checks the case analysis behind Theorem B (Theorem 3.7 and Proposition 3.4), and the classes with 4 | n of Tho's theorem,
 against the local test of local_test_theoremB.py, for every n in [N0, N1] with n = 0 or 1 mod 4 and every negative
 squarefree d.  For each d the case names a place, and the test must find the quartic insoluble there.
 

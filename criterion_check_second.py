@@ -1,4 +1,4 @@
-# Second program for Theorem C and Proposition 5.8: the criterion against the local test of local_test_criterion_second.py.
+# Second program for Theorem C and Proposition 5.7: the criterion against the local test of local_test_criterion_second.py.
 # Written separately from criterion_check.py.
 # Usage: python criterion_check_second.py NMAX [MUT]
 #  MUT=a: drop "v_2(N-2) odd" at 2; MUT=b: drop "v_p even" in (L-N2); MUT=c: drop "M=2" in (L-3) e=2;

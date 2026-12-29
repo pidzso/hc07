@@ -1,4 +1,5 @@
-"""Checks the proofs of Section 3 (Theorem 3.6, from which Theorem A follows) in exact arithmetic.
+"""Checks Lemmas 3.1, 3.3 and 3.5 and Theorem 3.7 for N != 2 mod 8, in the form of the case analysis of the formal
+proof (described in lean/README.md), in exact arithmetic.
 
 Run: python theorem36_check.py [NMAX] [mutate]   (default NMAX = 3000)
 The exit code is 0 only if every check passes.
@@ -9,17 +10,18 @@ Checks:
         R/r computed from sides with Fractions, u, d, s, t, W built and F_d(s,t) = W^2 checked exactly;
         also N = 2 mod 8 and d = 5 mod 8 (Theorem A).
  C-TAB  Lemmas 3.1 and 3.3 (2-adic), the finite table: for every N mod 256 and every odd d mod 256 in the
-        classes of Lemma 3.1 (d = 3 mod 4, any N) and Lemma 3.3 (N = 0, 4, 6 mod 8, d = 5 mod 8), no x in Z/256
+        classes of Lemma 3.1 (d = 3 mod 4, any N) and Lemma 3.3 together with N = 6 mod 8 of Proposition 3.4 (N = 0, 4, 6 mod 8, d = 5 mod 8), no x in Z/256
         with g(x) = d x^4 + A x^2 + e a square mod 256, and no
         x in 2Z/256 with h(x) = e x^4 + A x^2 + d a square mod 256 (e = B d^-1 mod 256).
         Must-fail controls: classes outside both lemmas (d = 1 mod 8; N = 2 mod 8 with d = 5 mod 8) do show solutions.
- C-J    Lemma 3.5: Jacobi symbol (d/N') equals the closed formula, all N <= NMAX, all d.
- C-P    Lemma 3.4: p odd, p | N, (d/p) = -1 -> the exact p-adic tester (local_test_theorem36.py) says insoluble.
+ C-J    the Jacobi symbol (d/N') equals the formula of lean/README.md (Lean: jacobi_formula),
+        all N <= NMAX, all d.
+ C-P    Lemma 3.5: p odd, p | N, (d/p) = -1 -> the exact p-adic tester (local_test_theorem36.py) says insoluble.
         Control: some (N,d,p) with p | N, (d/p) = +1 are soluble (the tester can say yes).
- C-MAIN Theorem 3.6: for 1 <= N <= NMAX, N != 2 mod 8, every negative squarefree d | 4N+1 is killed at
-        the prime the proof names, confirmed by the tester. Control: for N = 2 mod 8 the same rule
+ C-MAIN Theorem 3.7: for 1 <= N <= NMAX, N != 2 mod 8, every negative squarefree d | 4N+1 is killed at
+        the place the case analysis names (Lean: theorem_A), confirmed by the tester. Control: for N = 2 mod 8 the same rule
         leaves survivors, and these include 26 and 74 (MacLeod's triangles).
-mutate: Lemma 3.3 and Theorem 3.6 are also claimed for N = 2 mod 8, which is wrong; the run must end with RESULT FAIL.
+mutate: Lemma 3.3 and the case analysis are also claimed for N = 2 mod 8, which is wrong; the run must end with RESULT FAIL.
 At most 10 FAIL lines are printed; the last line has the number of failures.
 """
 import sys
@@ -146,7 +148,7 @@ before = len(fails)
 for Nr in range(M):
     for dr in range(1, M, 2):
         inT1 = dr % 4 == 3                                    # Lemma 3.1: every N
-        inT2 = Nr % 2 == 0 and Nr % 8 != EXCL and dr % 8 == 5   # Lemma 3.3
+        inT2 = Nr % 2 == 0 and Nr % 8 != EXCL and dr % 8 == 5   # Lemma 3.3, and N = 6 mod 8 (Proposition 3.4)
         if inT1 or inT2:
             check(not table_class_has_solution(Nr, dr), f"C-TAB class N={Nr} d={dr} has a solution mod {M}")
             cnt_T1 += inT1
@@ -156,7 +158,7 @@ cnt_bad = len(fails) - before
 ctrl = [(Nr, 1) for Nr in range(0, M, 2)] + [(Nr, 5) for Nr in range(2, M, 8)] + [(2, 13)]
 nctrl = sum(table_class_has_solution(Nr, dr) for Nr, dr in ctrl)
 check(nctrl == len(ctrl), "C-TAB controls: a class outside both lemmas shows no solution")
-log(f"C-TAB: Lemma 3.1 classes {cnt_T1}, Lemma 3.3 classes {cnt_T2}; of these with a solution mod {M}: {cnt_bad}; controls with solution {nctrl}/{len(ctrl)}")
+log(f"C-TAB: Lemma 3.1 classes {cnt_T1}, Lemma 3.3 and N = 6 mod 8 classes {cnt_T2}; of these with a solution mod {M}: {cnt_bad}; controls with solution {nctrl}/{len(ctrl)}")
 
 # ---------------- C-J, C-P, C-MAIN
 def neg_divs(B):
@@ -181,7 +183,7 @@ for N in range(1, NMAX + 1):
     escaped_any = False
     for d in neg_divs(B):
         D = -d
-        # Lemma 3.5
+        # the Jacobi symbol formula (Lean: jacobi_formula)
         J = jacobi_symbol(d % Np, Np) if Np > 1 else 1
         if D % 4 == 1:
             form = jacobi_symbol(Np - 1, Np) * (jacobi_symbol(2, D) ** a) if Np > 1 else (jacobi_symbol(2, D) ** a)
@@ -189,7 +191,7 @@ for N in range(1, NMAX + 1):
             form = -(jacobi_symbol(2, D) ** a)
         check(J == form, f"C-J N={N} d={d}: J={J} formula={form}")
         nJ += 1
-        # Lemma 3.4 on every odd p | N with (d/p) = -1 (only for N up to 1500 to bound time)
+        # Lemma 3.5 on every odd p | N with (d/p) = -1 (only for N up to 1500 to bound time)
         killers = [p for p in pN if jacobi_symbol(d % p, p) == -1]
         if N <= 1500:
             for p in killers:
@@ -199,7 +201,7 @@ for N in range(1, NMAX + 1):
                 if jacobi_symbol(d % p, p) == 1 and ctrlP_soluble < 200:
                     if pad.quartic_soluble(d, A, B // d, p) is True:
                         ctrlP_soluble += 1
-        # Theorem: the prime named by the proof
+        # Theorem 3.7: the place named by the case analysis
         inT = (d % 4 == 3) or (N % 2 == 0 and N % 8 != EXCL and d % 8 == 5)
         if inT:
             killp = 2
